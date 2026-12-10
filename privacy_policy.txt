@@ -1,0 +1,52 @@
+Privacy Policy for App-Rewrite
+
+Last Updated: December 8, 2026
+
+This Privacy Policy describes how App-Rewrite (displayed on Android as "NPGo Rust", package com.apprewrite.npgo, "the Application," "we," "us," or "our") handles your information. App-Rewrite is a local-first, clean-room native client built for interoperability with Ngee Ann Polytechnic's NPGo service (osapps.np.edu.sg).
+
+1. Summary of Our Privacy Architecture
+App-Rewrite is designed as a direct client. We do not operate any analytics, advertising, telemetry, or cloud account system, and we never sell or share your academic data. Your authentication, academic data retrieval, and academic data storage occur directly between your Android device and the official institutional servers.
+
+We operate one small, purpose-limited endpoint, hosted on Cloudflare, and it never receives your academic records, NPGo/Microsoft session cookies, or Microsoft password:
+- Update delivery (npgo.araara.cc): a public, static file bucket that serves the release manifest and APK.
+
+Cloudflare processes requests to this endpoint on our behalf and may retain standard request metadata (such as IP address and User-Agent) under its own policies.
+
+2. Information Processed on Your Device
+When you use App-Rewrite, the Application processes and stores the following data locally on your device:
+- Authentication & Session Data: Session cookies (including nr1Users, nr2Users, ASP.NET_SessionId, Users.sid, and Microsoft Identity Provider cookies) and manual session tokens used to authenticate your requests with osapps.np.edu.sg.
+- Profile & Academic Records: Your display name, timetable, modules, attendance records, eCard details, exam results, outstanding balances, notifications/polls, and medical certificate (MC) records/attachments retrieved from the server.
+
+3. How Data Is Stored and Protected
+- Local Storage: Academic records and timetables are stored locally in an on-device SQLite database (with optional SQLCipher encryption depending on build configuration).
+- Logging & Diagnostics: The Application does not log cookie values, passwords, or raw page text. Diagnostic screens record only technical metadata (such as refresh timestamps, entry points, and request durations) on your device.
+- Screenshots: Unlike the upstream client, App-Rewrite does not enable FLAG_SECURE. You are responsible for safeguarding sensitive information visible on your screen.
+
+4. Third-Party Services and Network Connections
+App-Rewrite communicates only with the servers required to perform its functions:
+- Ngee Ann Polytechnic (osapps.np.edu.sg): To fetch schedules, academic data, and submit attendance or medical certificates.
+- Microsoft Identity Platform: Loaded via an in-app WebView solely to complete Single Sign-On (SSO) authentication. App-Rewrite never sees or stores your Microsoft password; it only adopts the resulting session cookies after login completes.
+- Update Delivery (npgo.araara.cc, operated by us on Cloudflare R2): The Application periodically downloads a public manifest to check for a newer version and, if you accept an update, the signed APK. These HTTPS requests expose your IP address and a User-Agent containing the app version to Cloudflare, but send no account or academic data.
+
+Your interactions with Ngee Ann Polytechnic and Microsoft are governed by their respective privacy policies. Cloudflare processes requests to our update endpoint on our behalf and may retain standard request metadata under its own privacy policy.
+
+5. Device Permissions
+App-Rewrite requests the following Android permissions:
+- Internet (INTERNET): Required to communicate with osapps.np.edu.sg, Microsoft SSO endpoints, and the update endpoint described above.
+- Camera (CAMERA): Used strictly on-device to scan classroom QR codes for attendance check-in. Camera frames are not recorded or transmitted to external servers.
+- Notifications (POST_NOTIFICATIONS): Used to display local reminders and status alerts.
+- Exact Alarms (SCHEDULE_EXACT_ALARM): Optional special access used to deliver lesson reminders at the correct time. If it is not granted, reminders fall back to Android's inexact scheduling and may be delayed.
+- Install Packages (REQUEST_INSTALL_PACKAGES): Used only to hand a downloaded, signature- and checksum-verified update APK to Android's PackageInstaller. Android still asks you to confirm every install.
+- Storage / File Picker: The Application uses Android's system file picker and does not request broad storage access. Files are accessed only when you explicitly select an attachment (such as a medical certificate) to upload to NPGo or import/export a session or timetable.
+
+6. Data Retention and Deletion
+Because we do not hold your academic data or session cookies on external servers, you have full control over data deletion:
+- Sign Out: Signing out revokes your active server session on NPGo and clears local session state. (Note: Depending on your version, you may also need to clear WebView/browser cookies or sign out of Microsoft separately to terminate your IdP session.)
+- Removing Shared Accounts / Timetables: You can delete secondary accounts and their saved cookies/timetables at any time via Settings -> Accounts or Timetable -> Saved timetables.
+- Complete Removal: Uninstalling the Application or clearing its app data in Android Settings permanently erases all locally stored databases, cookies, and timetables.
+
+7. Changes to This Privacy Policy
+We may update this Privacy Policy as features (such as encryption at rest or push notifications) evolve. Updated versions will be published in the Application's public source repository and release documentation, with a revised "Last Updated" date.
+
+8. Contact
+For privacy questions or security reports, contact qwerty@araara.cc or open an issue in the public source repository (https://github.com/Qwertyuiop176g/npgorust-Public).

@@ -1,0 +1,50 @@
+Terms of Service (TOS) for App-Rewrite
+
+Last Updated: December 8, 2026
+
+Please read these Terms of Service ("Terms") carefully before downloading, compiling, or using App-Rewrite (displayed on Android as "NPGo Rust", package com.apprewrite.npgo, "the Application"). By installing, modifying, or using the Application, you agree to these Terms.
+
+1. Nature of the Application & No Affiliation
+- Independent Interoperability Client: App-Rewrite is an independent, clean-room native client developed for interoperability with the NPGo service.
+- No Institutional Endorsement: App-Rewrite is not affiliated with, endorsed by, sponsored by, or officially supported by Ngee Ann Polytechnic, OutSystems, or Microsoft. All trademarks, service names, and institutional endpoints belong to their respective owners.
+- Privacy: The Privacy Policy distributed with the Application describes what the Application processes and should be read together with these Terms.
+
+2. Software License (GNU General Public License v3.0)
+The source code and binaries of App-Rewrite are licensed under the GNU General Public License, version 3 (GPLv3):
+
+Copyright (C) 2026 qwerty@araara.cc
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+Under the terms of the GNU GPLv3:
+- You are free to run, study, share, and modify the Application.
+- If you distribute copies or modified versions of the Application (in source or binary form), you must license the entire derivative work under the GNU GPLv3 and make the complete corresponding source code available to recipients under the same terms.
+- You must preserve all copyright, license, and warranty notices.
+
+The full verbatim text of the GNU GPLv3 is included in the LICENSE file in the Application's source repository.
+
+3. Authorized Use & Institutional Policies
+You agree to use App-Rewrite responsibly and strictly in accordance with all applicable laws and institutional rules:
+- Authorized Accounts Only: You may only use the Application with accounts, credentials, and student records you are explicitly authorized to access.
+- Institutional Policies & Attendance: You are solely responsible for ensuring that your use of the Application complies with Ngee Ann Polytechnic’s Student Code of Conduct, attendance policies, and academic integrity rules. You must not use the Application to submit unauthorized or inaccurate attendance records.
+- No Circumvention or Abuse: The Application does not bypass server-side authorization, certificate pinning, or authentication controls. You must not modify or use the Application to scrape data, overload institutional servers, or disrupt services.
+
+4. Experimental / MVP Status
+App-Rewrite is provided as an early-stage implementation. Certain server response shapes, authentication flows, or platform security features (such as database encryption at rest) may be unverified or incomplete. You acknowledge that upstream changes to the NPGo server may break functionality without notice.
+
+5. Disclaimer of Warranties
+THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE, ACCURACY OF TIMETABLES OR ATTENDANCE RECORDS, AND NON-INFRINGEMENT. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
+
+6. Limitation of Liability
+IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS THE PROGRAM AS PERMITTED ABOVE, BE LIABLE FOR ANY DAMAGES, INCLUDING ANY GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO MISSED CLASSES, FAILED ATTENDANCE CHECK-INS, ACADEMIC OR DISCIPLINARY CONSEQUENCES, LOSS OF DATA OR DATA BEING RENDERED INACCURATE, ACCOUNT SUSPENSION, OR LOSSES SUSTAINED BY YOU OR THIRD PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS), EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+7. Governing Law
+To the extent not preempted by the GNU General Public License v3.0, these Terms shall be governed by and construed in accordance with the laws of the Republic of Singapore, without regard to its conflict of law principles.
+
+8. Changes to These Terms
+We may update these Terms as the Application evolves. Updated Terms will be published in the Application's public source repository and release documentation, with a revised "Last Updated" date. Continued use of the Application after an update takes effect constitutes acceptance of the revised Terms.
+
+9. Contact
+For questions about these Terms, contact qwerty@araara.cc or open an issue in the public source repository (https://github.com/Qwertyuiop176g/npgorust-Public).

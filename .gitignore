@@ -1,0 +1,13 @@
+# Rust build output (covers the workspace and nested desktop runner)
+target/
+
+# Signing sidecars and local signing material
+*.idsig
+*.keystore
+*.jks
+
+# Local scratch output: logo concepts, diffs, screenshots, javac classes
+work/
+
+# Standalone barcode benchmark scratch crate (not part of the workspace)
+barcode-bench/

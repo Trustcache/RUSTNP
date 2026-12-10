@@ -1,0 +1,5148 @@
+{
+  "note": "Static catalogue derived from the shipped NPGo 1.02 Cordova/OutSystems bundle and decompiled native sources. Entries carrying `liveObserved` were checked against an authenticated browser session on 2026-11-25; the remaining values are observations from code (apiVersion tokens, paths, field names), not live captures. The server-side data-action signatures, SSO IdP URLs, and SIS backend contracts are not shipped and remain unknown.",
+  "generatedFrom": "NPGo 1.02 base.apk assets/www",
+  "baseUrl": "https://osapps.np.edu.sg/NPGo/",
+  "moduleVersionToken": "xVv+1w0NBS0kTm_VQjwPYA",
+  "moduleVersionDiscovery": {
+    "note": "versionInfo.moduleVersion is the manifest versionToken, not a per-action constant. OutSystems.getInitialPayloadObject uses VersionsManager.getLastApplicationVersionToken(true), which returns pendingAppInfo.manifest.versionToken when set, else cachedAppInfo.manifest.versionToken. The value above is assets/www/manifest.json manifest.versionToken; the server can return a newer manifest, which replaces it after upgrade/reload.",
+    "cachedManifest": {
+      "method": "GET",
+      "path": "moduleservices/moduleinfo?cached",
+      "response": "{manifest:{versionToken,versionSequence,urlVersions,urlMappings,urlMappingsNoCache,...},data:{modules,...}}"
+    },
+    "latestManifest": {
+      "method": "GET",
+      "path": "moduleservices/moduleinfo?<cachebust>",
+      "response": "same as cachedManifest; compared by manifest.versionSequence"
+    },
+    "latestVersion": {
+      "method": "GET",
+      "path": "moduleservices/moduleversioninfo?<timestamp>",
+      "headers": {
+        "OutSystems-client-env": "native|browser"
+      },
+      "response": "{versionToken,isAutoUpgradeDisabled,...}; compared with current manifest.versionToken"
+    },
+    "refreshRule": "On an action response, versionInfo.hasModuleVersionChanged/hasApiVersionChanged decide whether to auto-upgrade/reload. A 404 or a module+api version change raises ViewHasChangedException."
+  },
+  "responseEnvelope": {
+    "request": {
+      "method": "POST",
+      "headers": [
+        "X-CSRFToken",
+        "Content-Type: application/json; charset=UTF-8",
+        "Accept: application/json",
+        "OutSystems-locale (optional)",
+        "OutSystems-device-uuid (optional)",
+        "x-screen-requestkey (tracing only)"
+      ],
+      "body": {
+        "versionInfo": {
+          "moduleVersion": "manifest.versionToken",
+          "apiVersion": "per-action token"
+        },
+        "viewName": "Flow.Screen or *",
+        "inputParameters": "object",
+        "screenData": {
+          "variables": "serialized screen variables (data actions)"
+        },
+        "clientVariables": "optional map"
+      }
+    },
+    "success": {
+      "http": 200,
+      "shape": "{data: T, exception?: null, versionInfo?: {...}}",
+      "result": "return data"
+    },
+    "exception": {
+      "shape": "{exception: {...}}",
+      "result": "mapped to a typed exception via OutSystems.Exceptions; data is ignored"
+    },
+    "versionInfo": {
+      "fields": [
+        "hasModuleVersionChanged",
+        "hasApiVersionChanged",
+        "isAutoUpgradeDisabled"
+      ],
+      "rule": "hasModuleVersionChanged && hasApiVersionChanged => ViewHasChangedException; hasModuleVersionChanged only => auto-upgrade path"
+    },
+    "errors": [
+      {
+        "class": "ViewHasChangedException",
+        "http": 404,
+        "condition": "screen/view no longer matches; also module+api version change"
+      },
+      {
+        "class": "CommunicationException",
+        "http": "other non-200 (except 503 JSON)",
+        "condition": "request failed, invalid JSON, network error, timeout"
+      },
+      {
+        "class": "OutOfOrderException",
+        "http": 200,
+        "condition": "response order tracking mismatch when x-screen-requestkey tracking is active"
+      },
+      {
+        "class": "CommunicationException",
+        "http": "503 + Content-Type application/json",
+        "condition": "suspended request; body is parsed as JSON and exception/data handled normally without version checks"
+      }
+    ],
+    "suspendedRequestPolling": {
+      "method": "GET",
+      "path": "moduleservices/checkrequestsuspended?requestToken=<token>",
+      "timeoutMs": 10000,
+      "response": "JSON (shape not present in client bundle; treated as boolean/status by caller)",
+      "note": "Triggered by the runtime while a long action is pending; exact response field could not be determined statically."
+    }
+  },
+  "screenDataNote": "For data_action entries, the runtime serializes the owning screen/block model into screenData.variables (OutSystems ServerDataConverter), so no inputParameters are sent. screenInputs are the variables populated from route/build inputs in Model.prototype.setInputs (including block input parameters). screenVariables are the remaining declared model variables; excluded are UI-only flags (IsExecuting, Step, EditMode, popup/loading/search/refresh state), result holders and data-action/aggregate records, internal *DataFetchStatus fields. `TrimmedToken` is transmitted for `DataActionGetAttendanceInfo` and is the value that action reads. inputs is the union actually available to the server. The server-side data-action parameter list is not shipped, so screenVariables is the observable transmitted superset, not a per-action signature. Server actions send explicit inputs in inputParameters; their screenInputs are listed only for context.",
+  "actions": [
+    {
+      "id": "screenservices/NPGo/ActionDoLogout",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": null,
+      "screen": null,
+      "action": "ActionDoLogout",
+      "path": "screenservices/NPGo/ActionDoLogout",
+      "apiVersion": "2ZoR_fSc0ebl1Q+9myuSrg",
+      "viewName": "*",
+      "inputs": [],
+      "outputs": [],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.controller.js:3649"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/ActionDoLogoutMobile",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": null,
+      "screen": null,
+      "action": "ActionDoLogoutMobile",
+      "path": "screenservices/NPGo/ActionDoLogoutMobile",
+      "apiVersion": "C7ghYqjaey1wFF9MiZiA2Q",
+      "viewName": "*",
+      "inputs": [],
+      "outputs": [],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.controller.js:3657"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/ActionFT_NewUpdateAvailablePopup",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": null,
+      "screen": null,
+      "action": "ActionFT_NewUpdateAvailablePopup",
+      "path": "screenservices/NPGo/ActionFT_NewUpdateAvailablePopup",
+      "apiVersion": "JJWSdgjPUB9Os6sxWKrGEw",
+      "viewName": "*",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "Boolean"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.controller.js:3665"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/ActionGetCardInfo",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": null,
+      "screen": null,
+      "action": "ActionGetCardInfo",
+      "path": "screenservices/NPGo/ActionGetCardInfo",
+      "apiVersion": "dV2LDoyJu4STGmt3x7YiEg",
+      "viewName": "*",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "StudentInfo",
+          "type": "StudentInfoRec"
+        },
+        {
+          "name": "CurrentDateTime",
+          "type": "DateTime"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.controller.js:3708"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/ActionGetCurrentTermPeriod_PL",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": null,
+      "screen": null,
+      "action": "ActionGetCurrentTermPeriod_PL",
+      "path": "screenservices/NPGo/ActionGetCurrentTermPeriod_PL",
+      "apiVersion": "0bbruij4DFm0T65hyGVpjg",
+      "viewName": "*",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "TermBeginDate",
+          "type": "DateTime"
+        },
+        {
+          "name": "TermEndDate",
+          "type": "DateTime"
+        },
+        {
+          "name": "FreezeDate",
+          "type": "Date"
+        },
+        {
+          "name": "GradeCapDate",
+          "type": "Date"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.controller.js:3738"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context.",
+      "liveObserved": "2026-11-25: viewName MainFlow.ModulesList; TermBeginDate/TermEndDate/FreezeDate/GradeCapDate."
+    },
+    {
+      "id": "screenservices/NPGo/ActionGetIPLClasses",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": null,
+      "screen": null,
+      "action": "ActionGetIPLClasses",
+      "path": "screenservices/NPGo/ActionGetIPLClasses",
+      "apiVersion": "d2G445KTIRcxXtgttgjjow",
+      "viewName": "*",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Schedules",
+          "type": "ClassSemesterModule2IdentifierRecordList"
+        },
+        {
+          "name": "CurrentDateTime",
+          "type": "DateTime"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.controller.js:3785"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/ActionGetOALClasses",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": null,
+      "screen": null,
+      "action": "ActionGetOALClasses",
+      "path": "screenservices/NPGo/ActionGetOALClasses",
+      "apiVersion": "4nyPRQ5AFWwLqMCfeZ0lZg",
+      "viewName": "*",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "List",
+          "type": "ClassInfoList"
+        },
+        {
+          "name": "CurrentDateTime",
+          "type": "DateTime"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.controller.js:3815"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/ActionGetUserSchedule",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": null,
+      "screen": null,
+      "action": "ActionGetUserSchedule",
+      "path": "screenservices/NPGo/ActionGetUserSchedule",
+      "apiVersion": "ItBACYc8LDXUvDHRa3A8oA",
+      "viewName": "*",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "List",
+          "type": "ClassInfoList"
+        },
+        {
+          "name": "CurrentDateTime",
+          "type": "DateTime"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.controller.js:3845"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/ActionGet_NPGo_MinVersion",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": null,
+      "screen": null,
+      "action": "ActionGet_NPGo_MinVersion",
+      "path": "screenservices/NPGo/ActionGet_NPGo_MinVersion",
+      "apiVersion": "wO_jH7IwMbCFNYiXC2Y2Gg",
+      "viewName": "*",
+      "inputs": [
+        {
+          "name": "DeviceType",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.controller.js:3688"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/ActionSyncModuleList_PL",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": null,
+      "screen": null,
+      "action": "ActionSyncModuleList_PL",
+      "path": "screenservices/NPGo/ActionSyncModuleList_PL",
+      "apiVersion": "D68oZl+jCnoYaeNjYyIjDg",
+      "viewName": "*",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Modules",
+          "type": "ModuleList2List"
+        },
+        {
+          "name": "DateTime",
+          "type": "DateTime"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.controller.js:3875"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context.",
+      "liveObserved": "2026-11-25: viewName MainFlow.ModulesList; Modules.List[]; AttendanceRate is a decimal string (e.g. \"0.9\")."
+    },
+    {
+      "id": "screenservices/NPGo/ActionSyncStudentTests",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": null,
+      "screen": null,
+      "action": "ActionSyncStudentTests",
+      "path": "screenservices/NPGo/ActionSyncStudentTests",
+      "apiVersion": "vbJezxES9+Xm2niLSmPLvg",
+      "viewName": "*",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IsExamReleased",
+          "type": "Boolean"
+        },
+        {
+          "name": "IsCTReleased",
+          "type": "Boolean"
+        },
+        {
+          "name": "ExamList",
+          "type": "ClassInfoList"
+        },
+        {
+          "name": "CTList",
+          "type": "ClassInfoList"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.controller.js:3905"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/ActionToggleBiometrics",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": null,
+      "screen": null,
+      "action": "ActionToggleBiometrics",
+      "path": "screenservices/NPGo/ActionToggleBiometrics",
+      "apiVersion": "sitQXwb7OGW_m+DihHt_Qg",
+      "viewName": "*",
+      "inputs": [
+        {
+          "name": "In_DeviceId",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "IsEnable",
+          "type": "Boolean",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "DateTime",
+          "type": "DateTime"
+        },
+        {
+          "name": "BioInfoJson",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.controller.js:3958"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/ActionUser_GetUnifiedLogoutUrl",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": null,
+      "screen": null,
+      "action": "ActionUser_GetUnifiedLogoutUrl",
+      "path": "screenservices/NPGo/ActionUser_GetUnifiedLogoutUrl",
+      "apiVersion": "+6KeSlb0V8K4gWqxTrY3ZA",
+      "viewName": "*",
+      "inputs": [
+        {
+          "name": "OriginalUrl",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Url",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.controller.js:3990"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/ActionUser_IsExternalUser",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": null,
+      "screen": null,
+      "action": "ActionUser_IsExternalUser",
+      "path": "screenservices/NPGo/ActionUser_IsExternalUser",
+      "apiVersion": "+k+CqY9UNpMYpaPH4vv2Tw",
+      "viewName": "*",
+      "inputs": [
+        {
+          "name": "UserId",
+          "type": "Integer",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IsExternal",
+          "type": "Boolean"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.controller.js:4013"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/ActionValidateMCPartial",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": null,
+      "screen": null,
+      "action": "ActionValidateMCPartial",
+      "path": "screenservices/NPGo/ActionValidateMCPartial",
+      "apiVersion": "OV_XJvomJNvHkIYhq5gC7A",
+      "viewName": "*",
+      "inputs": [
+        {
+          "name": "LeaveApplication",
+          "type": "Record",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "IsSingapore",
+          "type": "Boolean",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "File",
+          "type": "BinaryData",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "Usersession",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IsSuccess",
+          "type": "Boolean"
+        },
+        {
+          "name": "ErrorMessage",
+          "type": "Text"
+        },
+        {
+          "name": "IsFileError",
+          "type": "Boolean"
+        },
+        {
+          "name": "guid",
+          "type": "Text"
+        },
+        {
+          "name": "FileType",
+          "type": "Text"
+        },
+        {
+          "name": "FileSize",
+          "type": "Integer"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.controller.js:4039"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/Common/UserInfo/ActionDoLogout",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "Common",
+      "screen": "UserInfo",
+      "action": "ActionDoLogout",
+      "path": "screenservices/NPGo/Common/UserInfo/ActionDoLogout",
+      "apiVersion": "2ZoR_fSc0ebl1Q+9myuSrg",
+      "viewName": "Common.UserInfo",
+      "inputs": [],
+      "outputs": [],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.Common.UserInfo.mvc.js:306"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "326a8bc0-e410-4f54-bd73-40b17c59434d",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "Common",
+      "screen": "UserInfo",
+      "action": "DataActionGetUserNameFromServer",
+      "path": "screenservices/NPGo/Common/UserInfo/DataActionGetUserNameFromServer",
+      "apiVersion": "VEubdwAUIWOFFb9uh7F2NQ",
+      "viewName": "Common.UserInfo",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "UserName",
+          "type": "Text"
+        },
+        {
+          "name": "IsSAMLAuthConfigured",
+          "type": "Boolean"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.Common.UserInfo.mvc.js:315"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo/DataAdmin/ActiveStudentAdminView/ActionLoginAsStudent",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "DataAdmin",
+      "screen": "ActiveStudentAdminView",
+      "action": "ActionLoginAsStudent",
+      "path": "screenservices/NPGo/DataAdmin/ActiveStudentAdminView/ActionLoginAsStudent",
+      "apiVersion": "Y_5t7CCxUFGStF9A+vLb4A",
+      "viewName": "DataAdmin.ActiveStudentAdminView",
+      "inputs": [
+        {
+          "name": "StudentId",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.DataAdmin.ActiveStudentAdminView.mvc.js:465"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "175a7c05-dc9d-4a31-8281-b4da1dfec0ae",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "DataAdmin",
+      "screen": "ActiveStudentAdminView",
+      "action": "DataActionGetStudents",
+      "path": "screenservices/NPGo/DataAdmin/ActiveStudentAdminView/DataActionGetStudents",
+      "apiVersion": "eJB11dX7I37IXB3Cg5c2uw",
+      "viewName": "DataAdmin.ActiveStudentAdminView",
+      "inputs": [
+        {
+          "name": "Pagination",
+          "type": "Record",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "TableSort",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "SearchText",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "List",
+          "type": "ActiveStudentList",
+          "complexType": "ActiveStudentList"
+        },
+        {
+          "name": "TotalCount",
+          "type": "LongInteger"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [
+        "Pagination",
+        "TableSort",
+        "SearchText"
+      ],
+      "callers": [
+        "scripts/NPGo.DataAdmin.ActiveStudentAdminView.mvc.js:474"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo/MainFlow/AttendanceTaken/ActionUpdateAttendanceRemarks",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "MainFlow",
+      "screen": "AttendanceTaken",
+      "action": "ActionUpdateAttendanceRemarks",
+      "path": "screenservices/NPGo/MainFlow/AttendanceTaken/ActionUpdateAttendanceRemarks",
+      "apiVersion": "u3UuNDhkAj3gRz_31mknJA",
+      "viewName": "MainFlow.AttendanceTaken",
+      "inputs": [
+        {
+          "name": "StudentAttendanceId",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "Remarks",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [],
+      "screenInputs": [
+        {
+          "name": "Token",
+          "type": "Text",
+          "source": "screen input"
+        },
+        {
+          "name": "Redirect",
+          "type": "Integer",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.MainFlow.AttendanceTaken.mvc.js:858"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "346a7f91-4737-42b8-9a9f-68ef82b9ab6c",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "MainFlow",
+      "screen": "AttendanceTaken",
+      "action": "DataActionGetAttendanceInfo",
+      "path": "screenservices/NPGo/MainFlow/AttendanceTaken/DataActionGetAttendanceInfo",
+      "apiVersion": "Eo2Y7WnCS3hfXHSDdTpJrQ",
+      "viewName": "MainFlow.AttendanceTaken",
+      "inputs": [
+        {
+          "name": "Token",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "Redirect",
+          "type": "Integer",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AttendanceStructure",
+          "type": "AttendanceStructureRec",
+          "complexType": "AttendanceStructureRec"
+        },
+        {
+          "name": "IsStudentNotRegistered",
+          "type": "Boolean"
+        },
+        {
+          "name": "HasStudentCheckin",
+          "type": "Boolean"
+        },
+        {
+          "name": "IsSuccess",
+          "type": "Boolean"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "Token",
+          "type": "Text",
+          "source": "screen input"
+        },
+        {
+          "name": "Redirect",
+          "type": "Integer",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [
+        {
+          "name": "TrimmedToken",
+          "type": "Text",
+          "source": "screen variable"
+        }
+      ],
+      "callers": [
+        "scripts/NPGo.MainFlow.AttendanceTaken.mvc.js:867"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo/MainFlow/Home/ActionGetFinishDateTimeAndName",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "MainFlow",
+      "screen": "Home",
+      "action": "ActionGetFinishDateTimeAndName",
+      "path": "screenservices/NPGo/MainFlow/Home/ActionGetFinishDateTimeAndName",
+      "apiVersion": "tJv8BtNre54ClcskcO4Euw",
+      "viewName": "MainFlow.Home",
+      "inputs": [
+        {
+          "name": "isFetchName",
+          "type": "Boolean",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FinishDateTime",
+          "type": "DateTime"
+        },
+        {
+          "name": "Name",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.MainFlow.Home.mvc.js:963"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "0f030fd1-c15f-4d34-a687-8b3c1cfd5478",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "MainFlow",
+      "screen": "Home",
+      "action": "DataActionGetUnreadNotificationForReminder",
+      "path": "screenservices/NPGo/MainFlow/Home/DataActionGetUnreadNotificationForReminder",
+      "apiVersion": "c1nHJ1WB6JZXi1eLIYSlSQ",
+      "viewName": "MainFlow.Home",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NotificationRecord",
+          "type": "StudentNotificationReminderRec",
+          "complexType": "StudentNotificationReminderRec"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [
+        "SelectedDate",
+        "FilteredList",
+        "ShowReminderPopup"
+      ],
+      "callers": [
+        "scripts/NPGo.MainFlow.Home.mvc.js:1232"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "b002b962-ca3f-4c92-b612-355a4c34e1ae",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "MainFlow",
+      "screen": "ModulesList",
+      "action": "DataActionGetFT",
+      "path": "screenservices/NPGo/MainFlow/ModulesList/DataActionGetFT",
+      "apiVersion": "Riym+3PqydLqt8dcxCNgXw",
+      "viewName": "MainFlow.ModulesList",
+      "inputs": [
+        {
+          "name": "Period",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FT2026Jan",
+          "type": "Boolean"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [
+        "Period"
+      ],
+      "callers": [
+        "scripts/NPGo.MainFlow.ModulesList.mvc.js:848"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo/MainFlow/NPGoLogin/ActionDoBioLogin_JWT2",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "MainFlow",
+      "screen": "NPGoLogin",
+      "action": "ActionDoBioLogin_JWT2",
+      "path": "screenservices/NPGo/MainFlow/NPGoLogin/ActionDoBioLogin_JWT2",
+      "apiVersion": "TnqMwqGgI3X_C4iGZG92CQ",
+      "viewName": "MainFlow.NPGoLogin",
+      "inputs": [
+        {
+          "name": "BioInfoJson",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IsSuccess",
+          "type": "Boolean"
+        },
+        {
+          "name": "IsExtensionRequired",
+          "type": "Boolean"
+        },
+        {
+          "name": "ExtensionBioInfoJson",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "Message",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.MainFlow.NPGoLogin.mvc.js:1046"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/MainFlow/NPGoLogin/ActionDoLoginMobile",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "MainFlow",
+      "screen": "NPGoLogin",
+      "action": "ActionDoLoginMobile",
+      "path": "screenservices/NPGo/MainFlow/NPGoLogin/ActionDoLoginMobile",
+      "apiVersion": "oaUU_AWj1dESkM1LLjURzw",
+      "viewName": "MainFlow.NPGoLogin",
+      "inputs": [
+        {
+          "name": "Token",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [],
+      "screenInputs": [
+        {
+          "name": "Message",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.MainFlow.NPGoLogin.mvc.js:1038"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/MainFlow/NPGoLogin/ActionDoLogout",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "MainFlow",
+      "screen": "NPGoLogin",
+      "action": "ActionDoLogout",
+      "path": "screenservices/NPGo/MainFlow/NPGoLogin/ActionDoLogout",
+      "apiVersion": "2ZoR_fSc0ebl1Q+9myuSrg",
+      "viewName": "MainFlow.NPGoLogin",
+      "inputs": [],
+      "outputs": [],
+      "screenInputs": [
+        {
+          "name": "Message",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.MainFlow.NPGoLogin.mvc.js:1009"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/MainFlow/NPGoLogin/ActionUser_GetUnifiedLoginUrl",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "MainFlow",
+      "screen": "NPGoLogin",
+      "action": "ActionUser_GetUnifiedLoginUrl",
+      "path": "screenservices/NPGo/MainFlow/NPGoLogin/ActionUser_GetUnifiedLoginUrl",
+      "apiVersion": "cttvMQpQoQ_vXqICRkdvyg",
+      "viewName": "MainFlow.NPGoLogin",
+      "inputs": [
+        {
+          "name": "OriginalUrl",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "ToolName",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Url",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "Message",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.MainFlow.NPGoLogin.mvc.js:1018"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "0983bfbf-4de6-4d03-898e-6c9b002345b5",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "MainFlow",
+      "screen": "NPGoLogin",
+      "action": "DataActionGetData",
+      "path": "screenservices/NPGo/MainFlow/NPGoLogin/DataActionGetData",
+      "apiVersion": "ZB58oTMyZ_APporMGw09ag",
+      "viewName": "MainFlow.NPGoLogin",
+      "inputs": [
+        {
+          "name": "Message",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "DeviceId",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "IsSSOAuthConfigured",
+          "type": "Boolean",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "IsBiometricsEnabled",
+          "type": "Boolean",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "DeviceType",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "RetryNo",
+          "type": "Integer",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "VersionNo",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hasMessage",
+          "type": "Boolean"
+        },
+        {
+          "name": "MaintenanceMessage",
+          "type": "Text"
+        },
+        {
+          "name": "SSOAuthConfigured",
+          "type": "Boolean"
+        },
+        {
+          "name": "url",
+          "type": "Text"
+        },
+        {
+          "name": "ForgotPwdURL",
+          "type": "Text"
+        },
+        {
+          "name": "EnrolmentCTA",
+          "type": "Boolean"
+        },
+        {
+          "name": "SP_BiometricRetryNo",
+          "type": "Integer"
+        },
+        {
+          "name": "FT2026Jan",
+          "type": "Boolean"
+        },
+        {
+          "name": "FT_CR001_Part2",
+          "type": "Boolean"
+        },
+        {
+          "name": "FAQURL",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "Message",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [
+        "DeviceId",
+        "IsSSOAuthConfigured",
+        "IsBiometricsEnabled",
+        "DeviceType",
+        "RetryNo",
+        "VersionNo"
+      ],
+      "callers": [
+        "scripts/NPGo.MainFlow.NPGoLogin.mvc.js:1097"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "049590e0-078f-4698-833a-78fdd25000e2",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "MainFlow",
+      "screen": "NPGoLogin",
+      "action": "DataActionGetEnvName",
+      "path": "screenservices/NPGo/MainFlow/NPGoLogin/DataActionGetEnvName",
+      "apiVersion": "pGdAV9qNh_tsnTupFH_9zw",
+      "viewName": "MainFlow.NPGoLogin",
+      "inputs": [
+        {
+          "name": "Message",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "DeviceId",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "IsSSOAuthConfigured",
+          "type": "Boolean",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "IsBiometricsEnabled",
+          "type": "Boolean",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "DeviceType",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "RetryNo",
+          "type": "Integer",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "VersionNo",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "Message",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [
+        "DeviceId",
+        "IsSSOAuthConfigured",
+        "IsBiometricsEnabled",
+        "DeviceType",
+        "RetryNo",
+        "VersionNo"
+      ],
+      "callers": [
+        "scripts/NPGo.MainFlow.NPGoLogin.mvc.js:1085"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "580681fa-e643-4e69-beee-d3998431764d",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "MainFlow",
+      "screen": "SSORedirect",
+      "action": "DataActionRedirection",
+      "path": "screenservices/NPGo/MainFlow/SSORedirect/DataActionRedirection",
+      "apiVersion": "nIwktoHUG0wvRuHIZmuCWg",
+      "viewName": "MainFlow.SSORedirect",
+      "inputs": [
+        {
+          "name": "Entry",
+          "type": "Integer",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "DeviceId",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Out",
+          "type": "Integer"
+        },
+        {
+          "name": "ErrorMessage",
+          "type": "Text"
+        },
+        {
+          "name": "HasBlockedNotification",
+          "type": "Boolean"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "Entry",
+          "type": "Integer",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [
+        "DeviceId"
+      ],
+      "callers": [
+        "scripts/NPGo.MainFlow.SSORedirect.mvc.js:238"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo/MainFlow/Timetable/ActionGetFinishDateTimeAndName",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "MainFlow",
+      "screen": "Timetable",
+      "action": "ActionGetFinishDateTimeAndName",
+      "path": "screenservices/NPGo/MainFlow/Timetable/ActionGetFinishDateTimeAndName",
+      "apiVersion": "tJv8BtNre54ClcskcO4Euw",
+      "viewName": "MainFlow.Timetable",
+      "inputs": [
+        {
+          "name": "isFetchName",
+          "type": "Boolean",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FinishDateTime",
+          "type": "DateTime"
+        },
+        {
+          "name": "Name",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "currenttab",
+          "type": "Integer",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.MainFlow.Timetable.mvc.js:546"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/MainFlow/eCard/ActionContactUsEmail",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "MainFlow",
+      "screen": "eCard",
+      "action": "ActionContactUsEmail",
+      "path": "screenservices/NPGo/MainFlow/eCard/ActionContactUsEmail",
+      "apiVersion": "g08cQBOmJSpRCtrZaerouw",
+      "viewName": "MainFlow.eCard",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.MainFlow.eCard.mvc.js:853"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/MainFlow/eCard/ActionGetFinishDateTimeAndName",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "MainFlow",
+      "screen": "eCard",
+      "action": "ActionGetFinishDateTimeAndName",
+      "path": "screenservices/NPGo/MainFlow/eCard/ActionGetFinishDateTimeAndName",
+      "apiVersion": "tJv8BtNre54ClcskcO4Euw",
+      "viewName": "MainFlow.eCard",
+      "inputs": [
+        {
+          "name": "isFetchName",
+          "type": "Boolean",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FinishDateTime",
+          "type": "DateTime"
+        },
+        {
+          "name": "Name",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.MainFlow.eCard.mvc.js:907"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/MainFlow/eCard/ActionPrivacyStatement",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "MainFlow",
+      "screen": "eCard",
+      "action": "ActionPrivacyStatement",
+      "path": "screenservices/NPGo/MainFlow/eCard/ActionPrivacyStatement",
+      "apiVersion": "qStYo+suPLFJU7hqS7C2Pw",
+      "viewName": "MainFlow.eCard",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.MainFlow.eCard.mvc.js:870"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/MainFlow/eCard/ActionReportVulnerability",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "MainFlow",
+      "screen": "eCard",
+      "action": "ActionReportVulnerability",
+      "path": "screenservices/NPGo/MainFlow/eCard/ActionReportVulnerability",
+      "apiVersion": "LNBZgKROdMTS8kzc2QRVxQ",
+      "viewName": "MainFlow.eCard",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.MainFlow.eCard.mvc.js:933"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/MainFlow/eCard/ActionTermsOfUse",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "MainFlow",
+      "screen": "eCard",
+      "action": "ActionTermsOfUse",
+      "path": "screenservices/NPGo/MainFlow/eCard/ActionTermsOfUse",
+      "apiVersion": "1mt7FfU8g7pXfWdlb7MEIA",
+      "viewName": "MainFlow.eCard",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.MainFlow.eCard.mvc.js:887"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/ModuleAttendance/ClassDetails/ActionUpdateAttendanceRemarks",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "ModuleAttendance",
+      "screen": "ClassDetails",
+      "action": "ActionUpdateAttendanceRemarks",
+      "path": "screenservices/NPGo/ModuleAttendance/ClassDetails/ActionUpdateAttendanceRemarks",
+      "apiVersion": "u3UuNDhkAj3gRz_31mknJA",
+      "viewName": "ModuleAttendance.ClassDetails",
+      "inputs": [
+        {
+          "name": "StudentAttendanceId",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "Remarks",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [],
+      "screenInputs": [
+        {
+          "name": "ModuleClassPrimaryKey",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.ModuleAttendance.ClassDetails.mvc.js:810"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "408eef41-8b13-4a8a-934b-0a6e1fba0a46",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "ModuleAttendance",
+      "screen": "ClassDetails",
+      "action": "DataActionGetClassDetails2",
+      "path": "screenservices/NPGo/ModuleAttendance/ClassDetails/DataActionGetClassDetails2",
+      "apiVersion": "dzqEXj0TMQTb21XLRDW9EQ",
+      "viewName": "ModuleAttendance.ClassDetails",
+      "inputs": [
+        {
+          "name": "ModuleClassPrimaryKey",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "StudentRemark",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ClassDetails",
+          "type": "ClassDetailsRec",
+          "complexType": "ClassDetailsRec"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "ModuleClassPrimaryKey",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [
+        "StudentRemark"
+      ],
+      "callers": [
+        "scripts/NPGo.ModuleAttendance.ClassDetails.mvc.js:819"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "05dd347f-f2b8-49fb-8346-e71aaf0cc822",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "ModuleAttendance",
+      "screen": "ClassList",
+      "action": "DataActionGetAttendanceStatuses",
+      "path": "screenservices/NPGo/ModuleAttendance/ClassList/DataActionGetAttendanceStatuses",
+      "apiVersion": "MjZi9LO5R+w36r0U7VtwlA",
+      "viewName": "ModuleAttendance.ClassList",
+      "inputs": [
+        {
+          "name": "PercentValue",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "ClassList",
+          "type": "RecordList",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "DropdownOptions",
+          "type": "DropdownOptionList",
+          "complexType": "DropdownOptionList"
+        },
+        {
+          "name": "StatusFilter",
+          "type": "OutSystemsUIModel.DropdownOptionRec",
+          "complexType": "OutSystemsUIModel.DropdownOptionRec"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "PercentValue",
+          "type": "Text",
+          "source": "screen input"
+        },
+        {
+          "name": "ClassList",
+          "type": "RecordList",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.ModuleAttendance.ClassList.mvc.js:608"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo/ModuleAttendance/ModuleClassList/ActionGetModuleHeaderDetails",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "ModuleAttendance",
+      "screen": "ModuleClassList",
+      "action": "ActionGetModuleHeaderDetails",
+      "path": "screenservices/NPGo/ModuleAttendance/ModuleClassList/ActionGetModuleHeaderDetails",
+      "apiVersion": "SMbgi13Dydq8L2AF9D0FGg",
+      "viewName": "ModuleAttendance.ModuleClassList",
+      "inputs": [
+        {
+          "name": "ModuleId",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Module",
+          "type": "Module_localStorageRec"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "ModuleId",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.ModuleAttendance.ModuleClassList.mvc.js:768"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "c8aecc2e-14b8-49e2-a36f-ff6091c99a38",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "ModuleAttendance",
+      "screen": "ModuleClassList",
+      "action": "DataActionGetAttendanceList",
+      "path": "screenservices/NPGo/ModuleAttendance/ModuleClassList/DataActionGetAttendanceList",
+      "apiVersion": "Xh3dUgbkj7iZ7zTy8MVxvA",
+      "viewName": "ModuleAttendance.ModuleClassList",
+      "inputs": [
+        {
+          "name": "ModuleId",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "PercentValue",
+          "type": "Integer",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "List",
+          "type": "ClassAttendancesList",
+          "complexType": "ClassAttendancesList"
+        },
+        {
+          "name": "Percentage",
+          "type": "Decimal"
+        },
+        {
+          "name": "CalculatedOn",
+          "type": "DateTime"
+        },
+        {
+          "name": "Period",
+          "type": "Text"
+        },
+        {
+          "name": "FT2026Jan",
+          "type": "Boolean"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "ModuleId",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [
+        "PercentValue",
+        "PeriodRefreshIndex",
+        "_moduleIdInDataFetchStatus"
+      ],
+      "callers": [
+        "scripts/NPGo.ModuleAttendance.ModuleClassList.mvc.js:950"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped.",
+      "liveObserved": "2026-11-25: viewName ModuleAttendance.ModuleClassList; screen variables ModuleId, PercentValue=0, PeriodRefreshIndex=0, _moduleIdInDataFetchStatus=1; response List.List[], Percentage (decimal string), CalculatedOn, Period, FT2026Jan."
+    },
+    {
+      "id": "screenservices/NPGo/PCM2/E2_RetrieveLoginDetailsScreen/ActionEnrolment_GetStudentRegisteredMobileNumber",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "E2_RetrieveLoginDetailsScreen",
+      "action": "ActionEnrolment_GetStudentRegisteredMobileNumber",
+      "path": "screenservices/NPGo/PCM2/E2_RetrieveLoginDetailsScreen/ActionEnrolment_GetStudentRegisteredMobileNumber",
+      "apiVersion": "EF9afYE9YfcG84ey59dOEw",
+      "viewName": "PCM2.E2_RetrieveLoginDetailsScreen",
+      "inputs": [
+        {
+          "name": "IDType",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "NRIC",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "DOB",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "Email",
+          "type": "Email",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GetStudentMobileNumber_Response",
+          "type": "GetStudentMobileNumber_ResponseRec"
+        },
+        {
+          "name": "Encrypted_RequestValue",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.E2_RetrieveLoginDetailsScreen.mvc.js:891"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "0f1b4223-77c4-4d03-b739-1151c0d516bd",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "E2_RetrieveLoginDetailsScreen",
+      "action": "DataActionGetPageProperties",
+      "path": "screenservices/NPGo/PCM2/E2_RetrieveLoginDetailsScreen/DataActionGetPageProperties",
+      "apiVersion": "96xtFWygLfGsl_rjUfkShg",
+      "viewName": "PCM2.E2_RetrieveLoginDetailsScreen",
+      "inputs": [
+        {
+          "name": "RetrieveInfo_Parameters",
+          "type": "Record",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "StudentIdType",
+          "type": "Student_IDTypeRecordList",
+          "complexType": "Student_IDTypeRecordList"
+        },
+        {
+          "name": "APIIndicator",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [
+        "RetrieveInfo_Parameters"
+      ],
+      "callers": [
+        "scripts/NPGo.PCM2.E2_RetrieveLoginDetailsScreen.mvc.js:922"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "bc80e4f7-0139-4efc-919d-2208dd80faac",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "E2_RetrieveLoginDetailsScreen",
+      "action": "DataActionGetThrottleError",
+      "path": "screenservices/NPGo/PCM2/E2_RetrieveLoginDetailsScreen/DataActionGetThrottleError",
+      "apiVersion": "3TDLQ6tEf7nj+GKH2pk5KQ",
+      "viewName": "PCM2.E2_RetrieveLoginDetailsScreen",
+      "inputs": [
+        {
+          "name": "RetrieveInfo_Parameters",
+          "type": "Record",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ThrottleErrorMsg",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [
+        "RetrieveInfo_Parameters"
+      ],
+      "callers": [
+        "scripts/NPGo.PCM2.E2_RetrieveLoginDetailsScreen.mvc.js:932"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo/PCM2/E3_ConfirmMobileNumberScreen/ActionEnrolment_OTPSend",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "E3_ConfirmMobileNumberScreen",
+      "action": "ActionEnrolment_OTPSend",
+      "path": "screenservices/NPGo/PCM2/E3_ConfirmMobileNumberScreen/ActionEnrolment_OTPSend",
+      "apiVersion": "QtTba3SA53HgbPM17ZiKVw",
+      "viewName": "PCM2.E3_ConfirmMobileNumberScreen",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "API_SendOTP_ValueRec"
+        },
+        {
+          "name": "IsSuccess",
+          "type": "Boolean"
+        },
+        {
+          "name": "ErrorMessage",
+          "type": "Text"
+        },
+        {
+          "name": "SessionExpired",
+          "type": "Boolean"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.E3_ConfirmMobileNumberScreen.mvc.js:465"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "0924f8bc-8a12-47ef-9d78-0db5fc8d1801",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "E3_ConfirmMobileNumberScreen",
+      "action": "DataActionGetFreshmanUserInfo",
+      "path": "screenservices/NPGo/PCM2/E3_ConfirmMobileNumberScreen/DataActionGetFreshmanUserInfo",
+      "apiVersion": "3pWIyQF8_6SD1+iQcg1YCA",
+      "viewName": "PCM2.E3_ConfirmMobileNumberScreen",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "FreshmanUserInfo",
+          "type": "FreshmanUserInfoRecord",
+          "complexType": "FreshmanUserInfoRecord"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.E3_ConfirmMobileNumberScreen.mvc.js:514"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo/PCM2/E4_EnterOTPScreen/ActionEnrolment_OTPSend",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "E4_EnterOTPScreen",
+      "action": "ActionEnrolment_OTPSend",
+      "path": "screenservices/NPGo/PCM2/E4_EnterOTPScreen/ActionEnrolment_OTPSend",
+      "apiVersion": "QtTba3SA53HgbPM17ZiKVw",
+      "viewName": "PCM2.E4_EnterOTPScreen",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "API_SendOTP_ValueRec"
+        },
+        {
+          "name": "IsSuccess",
+          "type": "Boolean"
+        },
+        {
+          "name": "ErrorMessage",
+          "type": "Text"
+        },
+        {
+          "name": "SessionExpired",
+          "type": "Boolean"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.E4_EnterOTPScreen.mvc.js:913"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/PCM2/E4_EnterOTPScreen/ActionEnrolment_OTPValidate",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "E4_EnterOTPScreen",
+      "action": "ActionEnrolment_OTPValidate",
+      "path": "screenservices/NPGo/PCM2/E4_EnterOTPScreen/ActionEnrolment_OTPValidate",
+      "apiVersion": "87xUdtF2nKcugXi1ojhlVg",
+      "viewName": "PCM2.E4_EnterOTPScreen",
+      "inputs": [
+        {
+          "name": "OTPValue",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IsValidOTP",
+          "type": "Boolean"
+        },
+        {
+          "name": "ErrorMessage",
+          "type": "Text"
+        },
+        {
+          "name": "isOTPEmpty",
+          "type": "Boolean"
+        },
+        {
+          "name": "SessionExpired",
+          "type": "Boolean"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.E4_EnterOTPScreen.mvc.js:961"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "e00ec447-75db-4ce1-a1ee-077dde733777",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "E4_EnterOTPScreen",
+      "action": "DataActionGetOTPScreenControls",
+      "path": "screenservices/NPGo/PCM2/E4_EnterOTPScreen/DataActionGetOTPScreenControls",
+      "apiVersion": "jECjyS3z28rZemrvmCqQCQ",
+      "viewName": "PCM2.E4_EnterOTPScreen",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Values",
+          "type": "Enrolment_OTPScreenControlsRec",
+          "complexType": "Enrolment_OTPScreenControlsRec"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.E4_EnterOTPScreen.mvc.js:1009"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo/PCM2/E5_WelcomeLetter/ActionEnrolment_DownloadWelcomeLetter",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "E5_WelcomeLetter",
+      "action": "ActionEnrolment_DownloadWelcomeLetter",
+      "path": "screenservices/NPGo/PCM2/E5_WelcomeLetter/ActionEnrolment_DownloadWelcomeLetter",
+      "apiVersion": "MwiXQ9pii_NMs1jxekEcxQ",
+      "viewName": "PCM2.E5_WelcomeLetter",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BinaryData",
+          "type": "BinaryData"
+        },
+        {
+          "name": "SessionExpired",
+          "type": "Boolean"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.E5_WelcomeLetter.mvc.js:659"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/PCM2/E5_WelcomeLetter/ActionEnrolment_UpdateRequestPayloadValidity",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "E5_WelcomeLetter",
+      "action": "ActionEnrolment_UpdateRequestPayloadValidity",
+      "path": "screenservices/NPGo/PCM2/E5_WelcomeLetter/ActionEnrolment_UpdateRequestPayloadValidity",
+      "apiVersion": "tb5ql7YMeFjvMgRx2EYRFw",
+      "viewName": "PCM2.E5_WelcomeLetter",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IsSuccess",
+          "type": "Boolean"
+        },
+        {
+          "name": "SessionExpired",
+          "type": "Boolean"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.E5_WelcomeLetter.mvc.js:685"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "69fefa95-8d32-4e5f-a494-ff4a2ff322ef",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "E5_WelcomeLetter",
+      "action": "DataActionGetPrincipalLetter",
+      "path": "screenservices/NPGo/PCM2/E5_WelcomeLetter/DataActionGetPrincipalLetter",
+      "apiVersion": "HIXDfr7tYLQwl0UcR+L4NA",
+      "viewName": "PCM2.E5_WelcomeLetter",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LetterDetails",
+          "type": "GetPrincipalWelcomeLetter_ResponseRec",
+          "complexType": "GetPrincipalWelcomeLetter_ResponseRec"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.E5_WelcomeLetter.mvc.js:715"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo/PCM2/E6_AcceptanceOfferLetter/ActionEnrolment_DownloadAcceptanceLetter",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "E6_AcceptanceOfferLetter",
+      "action": "ActionEnrolment_DownloadAcceptanceLetter",
+      "path": "screenservices/NPGo/PCM2/E6_AcceptanceOfferLetter/ActionEnrolment_DownloadAcceptanceLetter",
+      "apiVersion": "5eGU4mULTIY_7E_HEZujVw",
+      "viewName": "PCM2.E6_AcceptanceOfferLetter",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BinaryData",
+          "type": "BinaryData"
+        },
+        {
+          "name": "SessionExpired",
+          "type": "Boolean"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.E6_AcceptanceOfferLetter.mvc.js:1682"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/PCM2/E6_AcceptanceOfferLetter/ActionEnrolment_UpdateRequestPayloadValidity",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "E6_AcceptanceOfferLetter",
+      "action": "ActionEnrolment_UpdateRequestPayloadValidity",
+      "path": "screenservices/NPGo/PCM2/E6_AcceptanceOfferLetter/ActionEnrolment_UpdateRequestPayloadValidity",
+      "apiVersion": "tb5ql7YMeFjvMgRx2EYRFw",
+      "viewName": "PCM2.E6_AcceptanceOfferLetter",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IsSuccess",
+          "type": "Boolean"
+        },
+        {
+          "name": "SessionExpired",
+          "type": "Boolean"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.E6_AcceptanceOfferLetter.mvc.js:1656"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "e5076153-0fcc-4308-9032-6df088dd4f55",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "E6_AcceptanceOfferLetter",
+      "action": "DataActionGetAcceptanceOfferLetter",
+      "path": "screenservices/NPGo/PCM2/E6_AcceptanceOfferLetter/DataActionGetAcceptanceOfferLetter",
+      "apiVersion": "9BA3gKj0znr33NSLuGCo2Q",
+      "viewName": "PCM2.E6_AcceptanceOfferLetter",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "OfferDetails",
+          "type": "GetAcceptanceLetter_ResponseRec",
+          "complexType": "GetAcceptanceLetter_ResponseRec"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.E6_AcceptanceOfferLetter.mvc.js:1712"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "179edf2a-4cb3-4c01-ba25-a5dfddbfd441",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "EnrolmentProcess",
+      "action": "DataActionGetData",
+      "path": "screenservices/NPGo/PCM2/EnrolmentProcess/DataActionGetData",
+      "apiVersion": "cxBzmIkKevE6jZY8umQFTQ",
+      "viewName": "PCM2.EnrolmentProcess",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Steps",
+          "type": "EnrolStepList",
+          "complexType": "EnrolStepList"
+        },
+        {
+          "name": "Enrol_Guide",
+          "type": "Text"
+        },
+        {
+          "name": "Enrol_Login",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.EnrolmentProcess.mvc.js:482"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "18629bf0-b1c9-41ea-a1c1-f9a2a3938ed5",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "ExamResults",
+      "action": "DataActionGetData_ExamResult",
+      "path": "screenservices/NPGo/PCM2/ExamResults/DataActionGetData_ExamResult",
+      "apiVersion": "QC8MyRUSeRiUpUDmkuq6+g",
+      "viewName": "PCM2.ExamResults",
+      "inputs": [
+        {
+          "name": "SelectedCareer",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ExamResult_Data",
+          "type": "ExamResult_DatumRec",
+          "complexType": "ExamResult_DatumRec"
+        },
+        {
+          "name": "ErrorMsg",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [
+        "SelectedCareer"
+      ],
+      "callers": [
+        "scripts/NPGo.PCM2.ExamResults.mvc.js:743"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "976e8cb8-1de6-4547-9901-5e58b3546b69",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "ExamResults",
+      "action": "DataActionGetData_ImportantNotes",
+      "path": "screenservices/NPGo/PCM2/ExamResults/DataActionGetData_ImportantNotes",
+      "apiVersion": "89BnS++9PCYw+BQBHElp4w",
+      "viewName": "PCM2.ExamResults",
+      "inputs": [
+        {
+          "name": "SelectedCareer",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ImportantNoteHTML",
+          "type": "ExamResultsImptNotesDatumRec",
+          "complexType": "ExamResultsImptNotesDatumRec"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [
+        "SelectedCareer"
+      ],
+      "callers": [
+        "scripts/NPGo.PCM2.ExamResults.mvc.js:753"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo/PCM2/MCEditPage/ActionMC_ValidateAndCreate",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "MCEditPage",
+      "action": "ActionMC_ValidateAndCreate",
+      "path": "screenservices/NPGo/PCM2/MCEditPage/ActionMC_ValidateAndCreate",
+      "apiVersion": "Mj+VSbaDilW6q5Bmhh_RWQ",
+      "viewName": "PCM2.MCEditPage",
+      "inputs": [
+        {
+          "name": "LeaveApplication",
+          "type": "Record",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "LeaveApplicationAttachment",
+          "type": "Record",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "File",
+          "type": "BinaryData",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "IsSingapore",
+          "type": "Boolean",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "guid",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "FileType",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "FileSize",
+          "type": "Integer",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IsSuccess",
+          "type": "Boolean"
+        },
+        {
+          "name": "ErrorMessage",
+          "type": "Text"
+        },
+        {
+          "name": "IsFileError",
+          "type": "Boolean"
+        },
+        {
+          "name": "LeaveApplicationId",
+          "type": "LongInteger"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "McLeaveApplicationId",
+          "type": "LongInteger",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.MCEditPage.mvc.js:1792"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "99e5ad40-2696-47b1-9a37-365566679036",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "MCEditPage",
+      "action": "DataActionGetDropdownValues",
+      "path": "screenservices/NPGo/PCM2/MCEditPage/DataActionGetDropdownValues",
+      "apiVersion": "MCVrAEX3bi03qNnx11uhEw",
+      "viewName": "PCM2.MCEditPage",
+      "inputs": [
+        {
+          "name": "McLeaveApplicationId",
+          "type": "LongInteger",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "LeaveApplicationRecord",
+          "type": "Record",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "LeaveApplicationAttachment",
+          "type": "Record",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "AbsenceFromNote",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "File",
+          "type": "BinaryData",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "PhoneVariable",
+          "type": "PhoneNumber",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "IsSingapore",
+          "type": "Boolean",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "MCLeaveApplicationRecord",
+          "type": "Record",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AbsenceReason",
+          "type": "AbsenceReasonValuesRecordList",
+          "complexType": "AbsenceReasonValuesRecordList"
+        },
+        {
+          "name": "AbsenceFrom",
+          "type": "AbsenceFromValuesRecordList",
+          "complexType": "AbsenceFromValuesRecordList"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "McLeaveApplicationId",
+          "type": "LongInteger",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [
+        "LeaveApplicationRecord",
+        "LeaveApplicationAttachment",
+        "AbsenceFromNote",
+        "File",
+        "PhoneVariable",
+        "IsSingapore",
+        "MCLeaveApplicationRecord"
+      ],
+      "callers": [
+        "scripts/NPGo.PCM2.MCEditPage.mvc.js:2005"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "e8800f01-2759-462d-96a5-a910aacdd0ef",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "MCEditPage",
+      "action": "DataActionGetFeatureToggle",
+      "path": "screenservices/NPGo/PCM2/MCEditPage/DataActionGetFeatureToggle",
+      "apiVersion": "2kxXHBLtXD9ufiMY8Txz1A",
+      "viewName": "PCM2.MCEditPage",
+      "inputs": [
+        {
+          "name": "McLeaveApplicationId",
+          "type": "LongInteger",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "LeaveApplicationRecord",
+          "type": "Record",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "LeaveApplicationAttachment",
+          "type": "Record",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "AbsenceFromNote",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "File",
+          "type": "BinaryData",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "PhoneVariable",
+          "type": "PhoneNumber",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "IsSingapore",
+          "type": "Boolean",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "MCLeaveApplicationRecord",
+          "type": "Record",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FT2026JanIsOn",
+          "type": "Boolean"
+        },
+        {
+          "name": "FT_CR001_Part2",
+          "type": "Boolean"
+        },
+        {
+          "name": "guid",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "McLeaveApplicationId",
+          "type": "LongInteger",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [
+        "LeaveApplicationRecord",
+        "LeaveApplicationAttachment",
+        "AbsenceFromNote",
+        "File",
+        "PhoneVariable",
+        "IsSingapore",
+        "MCLeaveApplicationRecord"
+      ],
+      "callers": [
+        "scripts/NPGo.PCM2.MCEditPage.mvc.js:2015"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "e6392e15-3988-46ba-b9d3-76a6fe51cf3e",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "MCListPage",
+      "action": "DataActionGetNPAL_MCList",
+      "path": "screenservices/NPGo/PCM2/MCListPage/DataActionGetNPAL_MCList",
+      "apiVersion": "AH+m_e2Rx569yrECe7mDnw",
+      "viewName": "PCM2.MCListPage",
+      "inputs": [
+        {
+          "name": "ActiveTab",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "MC_Filters",
+          "type": "Record",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MCView_Response",
+          "type": "Client_MCList_ResponseRec",
+          "complexType": "Client_MCList_ResponseRec"
+        },
+        {
+          "name": "ErrorMsg",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "ActiveTab",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [
+        "MC_Filters"
+      ],
+      "callers": [
+        "scripts/NPGo.PCM2.MCListPage.mvc.js:1412"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "e4a96ea8-8369-43d0-beea-264e30db9dd5",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "MCListPage",
+      "action": "DataActionGetNPGo_MCList",
+      "path": "screenservices/NPGo/PCM2/MCListPage/DataActionGetNPGo_MCList",
+      "apiVersion": "1vCIugK3K8QuiTBAcaydKg",
+      "viewName": "PCM2.MCListPage",
+      "inputs": [
+        {
+          "name": "ActiveTab",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "MC_Filters",
+          "type": "Record",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "NPGo_MCLIst",
+          "type": "LeaveApplicationLeaveApplicationStatusRecordList",
+          "complexType": "LeaveApplicationLeaveApplicationStatusRecordList"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "ActiveTab",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [
+        "MC_Filters"
+      ],
+      "callers": [
+        "scripts/NPGo.PCM2.MCListPage.mvc.js:1402"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "62c126c0-bbb1-4c14-9da7-e58524e99e35",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "MCListPage",
+      "action": "DataActionGet_FilterStatus_Dropdown",
+      "path": "screenservices/NPGo/PCM2/MCListPage/DataActionGet_FilterStatus_Dropdown",
+      "apiVersion": "Ve8Psdz7VFOqvF7AYeo1dg",
+      "viewName": "PCM2.MCListPage",
+      "inputs": [
+        {
+          "name": "ActiveTab",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "MC_Filters",
+          "type": "Record",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "NPAL_Values",
+          "type": "TextRecordList",
+          "complexType": "TextRecordList"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "ActiveTab",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [
+        "MC_Filters"
+      ],
+      "callers": [
+        "scripts/NPGo.PCM2.MCListPage.mvc.js:1392"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo/PCM2/MCSummaryPage/ActionDownload_Local_MCAttachment",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "MCSummaryPage",
+      "action": "ActionDownload_Local_MCAttachment",
+      "path": "screenservices/NPGo/PCM2/MCSummaryPage/ActionDownload_Local_MCAttachment",
+      "apiVersion": "bfwnUyT3hggtTDnVyLrSTw",
+      "viewName": "PCM2.MCSummaryPage",
+      "inputs": [
+        {
+          "name": "LeaveApplicationId",
+          "type": "LongInteger",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BinaryData",
+          "type": "BinaryData"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "LeaveApplicationId",
+          "type": "LongInteger",
+          "source": "screen input"
+        },
+        {
+          "name": "McLeaveApplicationId",
+          "type": "LongInteger",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.MCSummaryPage.mvc.js:1057"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/NPGo/PCM2/MCSummaryPage/ActionMC_ScanFileAndSubmit",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "MCSummaryPage",
+      "action": "ActionMC_ScanFileAndSubmit",
+      "path": "screenservices/NPGo/PCM2/MCSummaryPage/ActionMC_ScanFileAndSubmit",
+      "apiVersion": "_x_zpxsQfjESyqFvZSxlxg",
+      "viewName": "PCM2.MCSummaryPage",
+      "inputs": [
+        {
+          "name": "LeaveApplicationId",
+          "type": "LongInteger",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "LeaveApplication",
+          "type": "Record",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "LeaveApplicationAttachment",
+          "type": "Record",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "BlobName",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IsSuccess",
+          "type": "Boolean"
+        },
+        {
+          "name": "IsAllowed",
+          "type": "Boolean"
+        },
+        {
+          "name": "ErrMsg",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "LeaveApplicationId",
+          "type": "LongInteger",
+          "source": "screen input"
+        },
+        {
+          "name": "McLeaveApplicationId",
+          "type": "LongInteger",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.MCSummaryPage.mvc.js:1019"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "a8e7eccd-20a4-4cf7-953c-3e3fea698d06",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "MCSummaryPage",
+      "action": "DataActionGetFeatureToggle",
+      "path": "screenservices/NPGo/PCM2/MCSummaryPage/DataActionGetFeatureToggle",
+      "apiVersion": "UuE9pdEEmEUWvCNc5JKWWg",
+      "viewName": "PCM2.MCSummaryPage",
+      "inputs": [
+        {
+          "name": "LeaveApplicationId",
+          "type": "LongInteger",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "McLeaveApplicationId",
+          "type": "LongInteger",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "LeaveApplication2",
+          "type": "Record",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "LeaveApplicationAttachment",
+          "type": "Record",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FT_CR001_Part2",
+          "type": "Boolean"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "LeaveApplicationId",
+          "type": "LongInteger",
+          "source": "screen input"
+        },
+        {
+          "name": "McLeaveApplicationId",
+          "type": "LongInteger",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [
+        "LeaveApplication2",
+        "LeaveApplicationAttachment"
+      ],
+      "callers": [
+        "scripts/NPGo.PCM2.MCSummaryPage.mvc.js:1243"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "32ffac01-9145-456f-acdb-7ac5801e373d",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "MCViewPage",
+      "action": "DataActionGetNPGo_MCDetails",
+      "path": "screenservices/NPGo/PCM2/MCViewPage/DataActionGetNPGo_MCDetails",
+      "apiVersion": "vsh04uSgotWikszJA0kdkw",
+      "viewName": "PCM2.MCViewPage",
+      "inputs": [
+        {
+          "name": "NPGo_LeaveApplicationId",
+          "type": "LongInteger",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "MCViewDetails",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "ActiveTab",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "NPAL_MCView",
+          "type": "Record",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LeaveApplication",
+          "type": "LeaveApplicationLeaveApplicationStatusRecord",
+          "complexType": "LeaveApplicationLeaveApplicationStatusRecord"
+        },
+        {
+          "name": "LeaveApplicationAttachments",
+          "type": "LeaveApplicationAttachmentRecordList",
+          "complexType": "LeaveApplicationAttachmentRecordList"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "NPGo_LeaveApplicationId",
+          "type": "LongInteger",
+          "source": "screen input"
+        },
+        {
+          "name": "MCViewDetails",
+          "type": "Text",
+          "source": "screen input"
+        },
+        {
+          "name": "ActiveTab",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [
+        "NPAL_MCView"
+      ],
+      "callers": [
+        "scripts/NPGo.PCM2.MCViewPage.mvc.js:495"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo/PCM2/MorePage/ActionGetFinishDateTimeAndName",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "MorePage",
+      "action": "ActionGetFinishDateTimeAndName",
+      "path": "screenservices/NPGo/PCM2/MorePage/ActionGetFinishDateTimeAndName",
+      "apiVersion": "tJv8BtNre54ClcskcO4Euw",
+      "viewName": "PCM2.MorePage",
+      "inputs": [
+        {
+          "name": "isFetchName",
+          "type": "Boolean",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FinishDateTime",
+          "type": "DateTime"
+        },
+        {
+          "name": "Name",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.MorePage.mvc.js:1171"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "f955c7fe-5e65-4951-b1be-29ea9ada8704",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "MorePage",
+      "action": "DataActionGetSiteProperty",
+      "path": "screenservices/NPGo/PCM2/MorePage/DataActionGetSiteProperty",
+      "apiVersion": "ksibEaUqQpku6vzpBfYwCw",
+      "viewName": "PCM2.MorePage",
+      "inputs": [
+        {
+          "name": "DeviceId",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "IsBiometricsEnabled",
+          "type": "Boolean",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "TermsURL",
+          "type": "Text"
+        },
+        {
+          "name": "ReportVulnerabilityURL",
+          "type": "Text"
+        },
+        {
+          "name": "PrivacyStatementURL",
+          "type": "Text"
+        },
+        {
+          "name": "ContactUsEmail",
+          "type": "Text"
+        },
+        {
+          "name": "FT_CR001_Part2",
+          "type": "Boolean"
+        },
+        {
+          "name": "FAQURL",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [
+        "DeviceId",
+        "IsBiometricsEnabled"
+      ],
+      "callers": [
+        "scripts/NPGo.PCM2.MorePage.mvc.js:1524"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo/PCM2/Notification/ActionCheck_StudentBlockNotification",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "Notification",
+      "action": "ActionCheck_StudentBlockNotification",
+      "path": "screenservices/NPGo/PCM2/Notification/ActionCheck_StudentBlockNotification",
+      "apiVersion": "xbVK1k40efc5uzBtf1j6jg",
+      "viewName": "PCM2.Notification",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "HasBlockNotification",
+          "type": "Boolean"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.Notification.mvc.js:418"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context.",
+      "liveObserved": "2026-11-25: viewName PCM2.Notification; HasBlockNotification boolean."
+    },
+    {
+      "id": "bee63cf2-c362-4912-884b-8866413aab30",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "Notification",
+      "action": "DataActionGetNotificationList",
+      "path": "screenservices/NPGo/PCM2/Notification/DataActionGetNotificationList",
+      "apiVersion": "_81wZ81ckKxSuTMdOw_Hcw",
+      "viewName": "PCM2.Notification",
+      "inputs": [
+        {
+          "name": "MaxRecords",
+          "type": "Integer",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Notification",
+          "type": "NotificationStudentNotificationRecordList",
+          "complexType": "NotificationStudentNotificationRecordList"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [
+        "MaxRecords"
+      ],
+      "callers": [
+        "scripts/NPGo.PCM2.Notification.mvc.js:439"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped.",
+      "liveObserved": "2026-11-25: viewName PCM2.Notification; Notification.List[] rows wrap NotificationStudent and Notification; live account returned an empty list."
+    },
+    {
+      "id": "screenservices/NPGo/PCM2/NotificationDetails/ActionAcknowledge_Notification",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "NotificationDetails",
+      "action": "ActionAcknowledge_Notification",
+      "path": "screenservices/NPGo/PCM2/NotificationDetails/ActionAcknowledge_Notification",
+      "apiVersion": "Tb4AOhEsssqsJEMzoozaZQ",
+      "viewName": "PCM2.NotificationDetails",
+      "inputs": [
+        {
+          "name": "NotificationId",
+          "type": "LongInteger",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [],
+      "screenInputs": [
+        {
+          "name": "NotificationId",
+          "type": "LongInteger",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.NotificationDetails.mvc.js:575"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "e61c7b1f-33c9-4c57-8129-6ce6d582f515",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "NotificationDetails",
+      "action": "DataActionGetNotificationData",
+      "path": "screenservices/NPGo/PCM2/NotificationDetails/DataActionGetNotificationData",
+      "apiVersion": "pHAqYHVFYcc+V8_Lfs1pVA",
+      "viewName": "PCM2.NotificationDetails",
+      "inputs": [
+        {
+          "name": "NotificationId",
+          "type": "LongInteger",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Notifications",
+          "type": "NotificationStudentNotificationRecordRecord",
+          "complexType": "NotificationStudentNotificationRecordRecord"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "NotificationId",
+          "type": "LongInteger",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.NotificationDetails.mvc.js:594"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "5194de50-7e1c-404c-b3f9-193a9588a96f",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "NotificationDetails",
+      "action": "DataActionGetQuickPoll",
+      "path": "screenservices/NPGo/PCM2/NotificationDetails/DataActionGetQuickPoll",
+      "apiVersion": "mNYVIqaw4By6GWE2ivrVJA",
+      "viewName": "PCM2.NotificationDetails",
+      "inputs": [
+        {
+          "name": "NotificationId",
+          "type": "LongInteger",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "QuickPollQuestions",
+          "type": "QuickPollQuestionListList",
+          "complexType": "QuickPollQuestionListList"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "NotificationId",
+          "type": "LongInteger",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.NotificationDetails.mvc.js:584"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "b735aed7-d968-4adf-9606-66f595718c7b",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "OutstandingBalance",
+      "action": "DataActionGetData",
+      "path": "screenservices/NPGo/PCM2/OutstandingBalance/DataActionGetData",
+      "apiVersion": "MvODpTSQNNVUYkP1W0xUwA",
+      "viewName": "PCM2.OutstandingBalance",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MakePaymentURL",
+          "type": "Text"
+        },
+        {
+          "name": "OutstandingFee",
+          "type": "OutstandingFee_DatumRec",
+          "complexType": "OutstandingFee_DatumRec"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.OutstandingBalance.mvc.js:616"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "e540ea33-d32b-449b-abbe-40453c1577c7",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "PCM2",
+      "screen": "StudentEnrolment",
+      "action": "DataActionGetData",
+      "path": "screenservices/NPGo/PCM2/StudentEnrolment/DataActionGetData",
+      "apiVersion": "ik_DOpItzARSt+a2T21ziw",
+      "viewName": "PCM2.StudentEnrolment",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "ForgotPwdURL",
+          "type": "Text"
+        },
+        {
+          "name": "EnrolWhatNextURL",
+          "type": "Text"
+        },
+        {
+          "name": "hasMessage",
+          "type": "Boolean"
+        },
+        {
+          "name": "MaintenanceMessage",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.PCM2.StudentEnrolment.mvc.js:462"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "ea151a13-df93-4ed5-bbae-45c394f421d5",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "TimeTable_Flow",
+      "screen": "CTDetails",
+      "action": "DataActionGetCommonTestInfo",
+      "path": "screenservices/NPGo/TimeTable_Flow/CTDetails/DataActionGetCommonTestInfo",
+      "apiVersion": "GwUWE4R0bZWwmPkqz2F4jQ",
+      "viewName": "TimeTable_Flow.CTDetails",
+      "inputs": [
+        {
+          "name": "CommonTestId",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CommonTestInfo",
+          "type": "ExamCTInfoRec",
+          "complexType": "ExamCTInfoRec"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "CommonTestId",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.TimeTable_Flow.CTDetails.mvc.js:416"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "f2b44d2e-5023-4a15-8bb0-e1fc4142ff8d",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "TimeTable_Flow",
+      "screen": "CTInstruction",
+      "action": "DataActionGetCTInstruction",
+      "path": "screenservices/NPGo/TimeTable_Flow/CTInstruction/DataActionGetCTInstruction",
+      "apiVersion": "SDzQM_XR13lbPdRbaZescw",
+      "viewName": "TimeTable_Flow.CTInstruction",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CTInstruction",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.TimeTable_Flow.CTInstruction.mvc.js:366"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo/TimeTable_Flow/ExamDetails/ActionBinaryDataToText",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "TimeTable_Flow",
+      "screen": "ExamDetails",
+      "action": "ActionBinaryDataToText",
+      "path": "screenservices/NPGo/TimeTable_Flow/ExamDetails/ActionBinaryDataToText",
+      "apiVersion": "n5z0sC15lkHjxiRWqo+3gQ",
+      "viewName": "TimeTable_Flow.ExamDetails",
+      "inputs": [
+        {
+          "name": "BinaryData",
+          "type": "BinaryData",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "Encoding",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Text",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "ExamCTId",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.TimeTable_Flow.ExamDetails.mvc.js:492"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "1ae1037e-8980-446e-ac90-0afa929d9dc6",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "TimeTable_Flow",
+      "screen": "ExamDetails",
+      "action": "DataActionGetExamDetails",
+      "path": "screenservices/NPGo/TimeTable_Flow/ExamDetails/DataActionGetExamDetails",
+      "apiVersion": "5Vf05v6sMFdgdelbGjBx7A",
+      "viewName": "TimeTable_Flow.ExamDetails",
+      "inputs": [
+        {
+          "name": "ExamCTId",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "InstructionInText",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ExamCTInfo",
+          "type": "ExamCTInfoRec",
+          "complexType": "ExamCTInfoRec"
+        },
+        {
+          "name": "ExamInstruction",
+          "type": "BinaryData"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "ExamCTId",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [
+        "InstructionInText"
+      ],
+      "callers": [
+        "scripts/NPGo.TimeTable_Flow.ExamDetails.mvc.js:513"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "0fda4338-7ffd-471b-b3b6-57def1863f60",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "TimeTable_Flow",
+      "screen": "ModuleOAL",
+      "action": "DataActionGetClassInfo",
+      "path": "screenservices/NPGo/TimeTable_Flow/ModuleOAL/DataActionGetClassInfo",
+      "apiVersion": "sPlU9Uw5G3x7etQ9wVrxHg",
+      "viewName": "TimeTable_Flow.ModuleOAL",
+      "inputs": [
+        {
+          "name": "ModuleClassPrimaryKey",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "ModuleId",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ClassInfo",
+          "type": "ClassInfoRec",
+          "complexType": "ClassInfoRec"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "ModuleClassPrimaryKey",
+          "type": "Text",
+          "source": "screen input"
+        },
+        {
+          "name": "ModuleId",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.TimeTable_Flow.ModuleOAL.mvc.js:368"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo/Widgets/MCView_NPAL/ActionMC_DownloadAttachment",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "Widgets",
+      "screen": "MCView_NPAL",
+      "action": "ActionMC_DownloadAttachment",
+      "path": "screenservices/NPGo/Widgets/MCView_NPAL/ActionMC_DownloadAttachment",
+      "apiVersion": "UvRR6yplqS9kCqem9fHE_Q",
+      "viewName": "Widgets.MCView_NPAL",
+      "inputs": [
+        {
+          "name": "Request",
+          "type": "Record",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BinaryData",
+          "type": "BinaryData"
+        },
+        {
+          "name": "Error",
+          "type": "ErrorRec"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "MCView_Response",
+          "type": "Record",
+          "source": "screen input"
+        },
+        {
+          "name": "StudentId",
+          "type": "Text",
+          "source": "screen input"
+        },
+        {
+          "name": "IsDownloading",
+          "type": "Boolean",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.Widgets.MCView_NPAL.mvc.js:1026"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "f4bb76ad-8310-4d8a-9085-560a9da90205",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "Widgets",
+      "screen": "MCView_NPAL",
+      "action": "DataActionGetAbsenceReason",
+      "path": "screenservices/NPGo/Widgets/MCView_NPAL/DataActionGetAbsenceReason",
+      "apiVersion": "xk3X+nVyU7OZqp5oJItYXQ",
+      "viewName": "Widgets.MCView_NPAL",
+      "inputs": [
+        {
+          "name": "MCView_Response",
+          "type": "Record",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "StudentId",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "IsDownloading",
+          "type": "Boolean",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AbsenceReasonList",
+          "type": "AbsenceReasonValuesList",
+          "complexType": "AbsenceReasonValuesList"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "MCView_Response",
+          "type": "Record",
+          "source": "screen input"
+        },
+        {
+          "name": "StudentId",
+          "type": "Text",
+          "source": "screen input"
+        },
+        {
+          "name": "IsDownloading",
+          "type": "Boolean",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.Widgets.MCView_NPAL.mvc.js:1057"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo/Widgets/MCView_NPGo/ActionDownload_Local_MCAttachment",
+      "kind": "server_action",
+      "module": "NPGo",
+      "flow": "Widgets",
+      "screen": "MCView_NPGo",
+      "action": "ActionDownload_Local_MCAttachment",
+      "path": "screenservices/NPGo/Widgets/MCView_NPGo/ActionDownload_Local_MCAttachment",
+      "apiVersion": "bfwnUyT3hggtTDnVyLrSTw",
+      "viewName": "Widgets.MCView_NPGo",
+      "inputs": [
+        {
+          "name": "LeaveApplicationId",
+          "type": "LongInteger",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BinaryData",
+          "type": "BinaryData"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "LeaveApplication",
+          "type": "Record",
+          "source": "screen input"
+        },
+        {
+          "name": "LeaveApplicationAttachments",
+          "type": "RecordList",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo.Widgets.MCView_NPGo.mvc.js:940"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "e5828dc0-4acd-4201-9c2f-2685fe57e99b",
+      "kind": "data_action",
+      "module": "NPGo",
+      "flow": "Widgets",
+      "screen": "NewVersionPopup",
+      "action": "DataActionIsMandatory",
+      "path": "screenservices/NPGo/Widgets/NewVersionPopup/DataActionIsMandatory",
+      "apiVersion": "lgQQg4oCt9Y7lIzsTxqZHg",
+      "viewName": "Widgets.NewVersionPopup",
+      "inputs": [
+        {
+          "name": "NeedsUpdate",
+          "type": "Boolean",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "DeviceType",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "Boolean"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "NeedsUpdate",
+          "type": "Boolean",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [
+        "DeviceType"
+      ],
+      "callers": [
+        "scripts/NPGo.Widgets.NewVersionPopup.mvc.js:330"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo_Notification/ActionRegisterUserToken",
+      "kind": "server_action",
+      "module": "NPGo_Notification",
+      "flow": null,
+      "screen": null,
+      "action": "ActionRegisterUserToken",
+      "path": "screenservices/NPGo_Notification/ActionRegisterUserToken",
+      "apiVersion": "Kpp57e6_fW7YXJZUjtR_ZA",
+      "viewName": "*",
+      "inputs": [
+        {
+          "name": "Token",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "Device",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo_Notification.controller.js:140"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "8de0131d-a654-4da6-9e6c-8b46da8f025c",
+      "kind": "data_action",
+      "module": "NPGo_WB",
+      "flow": "PCM2",
+      "screen": "OTP_CountdownTimer",
+      "action": "DataActionGetOTPDuration",
+      "path": "screenservices/NPGo_WB/PCM2/OTP_CountdownTimer/DataActionGetOTPDuration",
+      "apiVersion": "c1qrL311o_OFwvYGjKKqlQ",
+      "viewName": "PCM2.OTP_CountdownTimer",
+      "inputs": [
+        {
+          "name": "IsOTPEmpty",
+          "type": "Boolean",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "EnableResendOTP",
+          "type": "Boolean",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "CountdownVarId",
+          "type": "LongInteger",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "Integer"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "IsOTPEmpty",
+          "type": "Boolean",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [
+        "EnableResendOTP",
+        "CountdownVarId"
+      ],
+      "callers": [
+        "scripts/NPGo_WB.PCM2.OTP_CountdownTimer.mvc.js:263"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/NPGo_WB/QuickPoll_Notification/QuickPoll/ActionSubmit_QuickPoll",
+      "kind": "server_action",
+      "module": "NPGo_WB",
+      "flow": "QuickPoll_Notification",
+      "screen": "QuickPoll",
+      "action": "ActionSubmit_QuickPoll",
+      "path": "screenservices/NPGo_WB/QuickPoll_Notification/QuickPoll/ActionSubmit_QuickPoll",
+      "apiVersion": "hJxpR0TdI4S1N+tdXMYJPA",
+      "viewName": "QuickPoll_Notification.QuickPoll",
+      "inputs": [
+        {
+          "name": "NotificationId",
+          "type": "LongInteger",
+          "optional": false,
+          "transport": "inputParameters"
+        },
+        {
+          "name": "QuickPollResponse",
+          "type": "RecordList",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [],
+      "screenInputs": [
+        {
+          "name": "QuickPollQuestions",
+          "type": "RecordList",
+          "source": "screen input"
+        },
+        {
+          "name": "NotificationId",
+          "type": "LongInteger",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo_WB.QuickPoll_Notification.QuickPoll.mvc.js:333"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "ea07eb81-eb95-48bf-9c92-72fba7d29f26",
+      "kind": "data_action",
+      "module": "NPGo_WB",
+      "flow": "Widgets",
+      "screen": "StaffDetail",
+      "action": "DataActionGetClassStaffs",
+      "path": "screenservices/NPGo_WB/Widgets/StaffDetail/DataActionGetClassStaffs",
+      "apiVersion": "ielLjp_nRhWkbVLLiC9Xyg",
+      "viewName": "Widgets.StaffDetail",
+      "inputs": [
+        {
+          "name": "ModuleClassId",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        },
+        {
+          "name": "ModuleId",
+          "type": "Text",
+          "optional": false,
+          "transport": "screenData.variables"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "StaffInfoList",
+          "type": "NPGo_WBModel.StaffInfoList",
+          "complexType": "NPGo_WBModel.StaffInfoList"
+        }
+      ],
+      "screenInputs": [
+        {
+          "name": "ModuleClassId",
+          "type": "Text",
+          "source": "screen input"
+        },
+        {
+          "name": "ModuleId",
+          "type": "Text",
+          "source": "screen input"
+        }
+      ],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NPGo_WB.Widgets.StaffDetail.mvc.js:548"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "a6fea5ec-7e25-4fb3-9469-090cd062678b",
+      "kind": "data_action",
+      "module": "NP_WB",
+      "flow": "PCM2",
+      "screen": "Common_FeatureToggle_PCM2",
+      "action": "DataActionGetFlag",
+      "path": "screenservices/NP_WB/PCM2/Common_FeatureToggle_PCM2/DataActionGetFlag",
+      "apiVersion": "pAIzgfqC6Jj5QN5znUAzpA",
+      "viewName": "PCM2.Common_FeatureToggle_PCM2",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IsPCM2Enabled",
+          "type": "Boolean"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/NP_WB.PCM2.Common_FeatureToggle_PCM2.mvc.js:203"
+      ],
+      "notes": "Client sends no inputParameters. The runtime serializes model variables into screenData.variables; this entry lists the declared screen/block variables minus UI-only flags, result holders, aggregates, and internal *DataFetchStatus fields. The server-side data-action parameter list is not shipped."
+    },
+    {
+      "id": "screenservices/SingleSignOnMobile/ActionGetRequestDomain",
+      "kind": "server_action",
+      "module": "SingleSignOnMobile",
+      "flow": null,
+      "screen": null,
+      "action": "ActionGetRequestDomain",
+      "path": "screenservices/SingleSignOnMobile/ActionGetRequestDomain",
+      "apiVersion": "qhbCd8JDC2mq8xzO4LF_0g",
+      "viewName": "*",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Domain",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/SingleSignOnMobile.controller.js:619"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    },
+    {
+      "id": "screenservices/SingleSignOnMobile/ActionGetToken",
+      "kind": "server_action",
+      "module": "SingleSignOnMobile",
+      "flow": null,
+      "screen": null,
+      "action": "ActionGetToken",
+      "path": "screenservices/SingleSignOnMobile/ActionGetToken",
+      "apiVersion": "t_5A9P7FFf+iDz00KRFrrQ",
+      "viewName": "*",
+      "inputs": [
+        {
+          "name": "Response",
+          "type": "Text",
+          "optional": false,
+          "transport": "inputParameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Token",
+          "type": "Text"
+        }
+      ],
+      "screenInputs": [],
+      "screenVariables": [],
+      "callers": [
+        "scripts/SingleSignOnMobile.controller.js:642"
+      ],
+      "notes": "Explicit inputs are sent in inputParameters as declared by the server-action wrapper; outputs are read from the response data object. screenInputs lists the owning screen/block route inputs for context."
+    }
+  ],
+  "externalUrls": [
+    {
+      "url": "https://www.np.edu.sg/privacy-statement",
+      "observedIn": [
+        "scripts/NPGo.MainFlow.eCard.mvc.js"
+      ],
+      "purpose": "privacy statement link"
+    },
+    {
+      "url": "https://www.np.edu.sg/terms-of-use",
+      "observedIn": [
+        "scripts/NPGo.MainFlow.eCard.mvc.js"
+      ],
+      "purpose": "terms of use link"
+    },
+    {
+      "url": "https://www.tech.gov.sg/report_vulnerability/",
+      "observedIn": [
+        "scripts/NPGo.MainFlow.eCard.mvc.js"
+      ],
+      "purpose": "vulnerability disclosure link"
+    },
+    {
+      "url": "https://apps.apple.com/sg/app/np-go/id6478149936?itscg=30200&itsct=apps_box_badge&mttnsubad=6478149936",
+      "observedIn": [
+        "scripts/NPGo.Widgets.AppStore.mvc.js",
+        "scripts/NPGo.Widgets.AppStore_html.mvc.js"
+      ],
+      "purpose": "App Store badge link"
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=sg.edu.np.npgo&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1",
+      "observedIn": [
+        "scripts/NPGo.Widgets.GooglePlay.mvc.js",
+        "scripts/NPGo.Widgets.GooglePlay_html.mvc.js"
+      ],
+      "purpose": "Google Play badge link"
+    },
+    {
+      "url": "https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png",
+      "observedIn": [
+        "scripts/NPGo.Widgets.GooglePlay.mvc.js",
+        "scripts/NPGo.Widgets.GooglePlay_html.mvc.js"
+      ],
+      "purpose": "badge image asset"
+    }
+  ],
+  "inferredIntegrations": [
+    {
+      "domain": "student card/identity",
+      "clientAction": "screenservices/NPGo/ActionGetCardInfo",
+      "request": "session",
+      "response": [
+        "StudentInfoRec",
+        "CurrentDateTime"
+      ]
+    },
+    {
+      "domain": "MC list (NPAL)",
+      "clientAction": "screenservices/NPGo/PCM2/MCListPage/DataActionGetNPAL_MCList",
+      "request": [
+        "Client_MCList_RequestRec"
+      ],
+      "serverRequest": [
+        "API_MCView_RequestRec"
+      ],
+      "response": [
+        "MCList_ResponseRec"
+      ]
+    },
+    {
+      "domain": "MC validate",
+      "clientAction": "screenservices/NPGo/PCM2/MCEditPage/ActionMC_ValidateAndCreate",
+      "request": [
+        "Client_MCValidate_RequestRec"
+      ],
+      "response": [
+        "Client_MCValidate_ResponseRec",
+        "API_MCValidate_ResponseRec"
+      ]
+    },
+    {
+      "domain": "MC submit",
+      "clientAction": "screenservices/NPGo/PCM2/MCEditPage/ActionMC_ValidateAndCreate",
+      "request": [
+        "Client_MCSubmit_RequestRec"
+      ],
+      "serverRequest": [
+        "MCSubmit_RequestRec"
+      ],
+      "response": [
+        "Client_MCSubmit_ResponseRec",
+        "API_MCSubmit_ResponseRec"
+      ]
+    },
+    {
+      "domain": "MC file download (NPAL)",
+      "clientAction": "screenservices/NPGo/Widgets/MCView_NPAL/ActionMC_DownloadAttachment",
+      "request": [
+        "API_MCViewFile_RequestBodyRec"
+      ],
+      "response": [
+        "Client_MCViewFile_ResponseRec"
+      ]
+    },
+    {
+      "domain": "exam results",
+      "clientAction": "screenservices/NPGo/PCM2/ExamResults/DataActionGetData_ExamResult",
+      "request": [
+        "StudentID_RequestRec"
+      ],
+      "response": [
+        "ExamResult_ResponseRec"
+      ]
+    },
+    {
+      "domain": "outstanding fees",
+      "clientAction": "screenservices/NPGo/PCM2/OutstandingBalance/DataActionGetData",
+      "request": "session",
+      "response": [
+        "OutstandingFee_DatumRec",
+        "MakePaymentURL"
+      ]
+    },
+    {
+      "domain": "enrolment mobile lookup",
+      "clientAction": "screenservices/NPGo/PCM2/E2_RetrieveLoginDetailsScreen/ActionEnrolment_GetStudentRegisteredMobileNumber",
+      "request": [
+        "GetStudentMobileNumber_RequestRec"
+      ],
+      "response": [
+        "GetStudentMobileNumber_ResponseRec"
+      ]
+    },
+    {
+      "domain": "welcome letter",
+      "clientAction": "screenservices/NPGo/PCM2/E5_WelcomeLetter/ActionEnrolment_DownloadWelcomeLetter",
+      "request": [
+        "GetPrincipalWelcomeLetter_RequestRec"
+      ],
+      "response": [
+        "GetPrincipalWelcomeLetter_ResponseRec",
+        "API_WelcomeLetter_ResponseRec"
+      ]
+    },
+    {
+      "domain": "acceptance letter",
+      "clientAction": "screenservices/NPGo/PCM2/E6_AcceptanceOfferLetter/ActionEnrolment_DownloadAcceptanceLetter",
+      "request": [
+        "GetAcceptanceLetter_RequestRec"
+      ],
+      "response": [
+        "GetAcceptanceLetter_ResponseRec",
+        "AcceptanceLetter_DataRec"
+      ]
+    },
+    {
+      "domain": "OTP send",
+      "clientAction": "screenservices/NPGo/PCM2/E3_ConfirmMobileNumberScreen/ActionEnrolment_OTPSend",
+      "request": [
+        "API_SendOTP_RequestRec"
+      ],
+      "response": [
+        "API_SendOTP_ResponseRec"
+      ]
+    },
+    {
+      "domain": "SSO token exchange",
+      "clientAction": "screenservices/SingleSignOnMobile/ActionGetToken",
+      "request": [
+        "Response"
+      ],
+      "response": [
+        "Token"
+      ]
+    }
+  ],
+  "localTables": [
+    {
+      "entity": "SyncController",
+      "table": "OSUSR_8CS_SYNCCONTROLLER",
+      "columns": [
+        {
+          "name": "SyncUnit",
+          "type": "TEXT",
+          "primaryKey": true,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "LastSyncOn",
+          "type": "DATE_TIME",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        }
+      ]
+    },
+    {
+      "entity": "StudentLocalClassSemester",
+      "table": "OSUSR_8CS_STUDENTLOCALCLASSSEMESTER",
+      "columns": [
+        {
+          "name": "PrimaryKey",
+          "type": "TEXT",
+          "primaryKey": true,
+          "reference": true,
+          "length": 50
+        },
+        {
+          "name": "Description",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "Subject",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 8
+        },
+        {
+          "name": "Facility",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 30
+        },
+        {
+          "name": "StartDateTime",
+          "type": "DATE_TIME",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "EndDateTime",
+          "type": "DATE_TIME",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "IsMon",
+          "type": "BOOLEAN",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "IsTue",
+          "type": "BOOLEAN",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "IsWed",
+          "type": "BOOLEAN",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "IsThurs",
+          "type": "BOOLEAN",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "IsFri",
+          "type": "BOOLEAN",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "IsSat",
+          "type": "BOOLEAN",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "IsSun",
+          "type": "BOOLEAN",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "OddEvenIndicator",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "IsActive",
+          "type": "BOOLEAN",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "ModuleId",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": true,
+          "length": 50
+        },
+        {
+          "name": "StudentInfoId",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": true,
+          "length": 11
+        }
+      ]
+    },
+    {
+      "entity": "MCLeaveApplication",
+      "table": "OSUSR_8CS_MCLEAVEAPPLICATION",
+      "columns": [
+        {
+          "name": "Id",
+          "type": "LONGINTEGER",
+          "primaryKey": true,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "StudentId",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": true,
+          "length": 11
+        },
+        {
+          "name": "StudentName",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "AbsenceReasonCode",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "AbsenceReasonDescription",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 100
+        },
+        {
+          "name": "AbsenceReasonIsMC",
+          "type": "BOOLEAN",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "StartDate",
+          "type": "DATE",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "EndDate",
+          "type": "DATE",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "Duration",
+          "type": "INTEGER",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "MCNumber",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 20
+        },
+        {
+          "name": "ClinicTelNumber",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 20
+        },
+        {
+          "name": "DateOfIssued",
+          "type": "DATE",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "ClinicName_Remarks",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 200
+        },
+        {
+          "name": "AbsenceFromCode",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "AbsenceFromDescription",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 100
+        },
+        {
+          "name": "LeaveApplicationStatusId",
+          "type": "INTEGER",
+          "primaryKey": false,
+          "reference": true,
+          "length": null
+        },
+        {
+          "name": "ApprovalRejectionRemarks",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 200
+        },
+        {
+          "name": "SumissionDateTime",
+          "type": "DATE_TIME",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "FileType",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "FileSize",
+          "type": "LONGINTEGER",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "FileName",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 100
+        },
+        {
+          "name": "BinaryData",
+          "type": "BINARY_DATA",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "BlobName",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        }
+      ]
+    },
+    {
+      "entity": "StudentExam",
+      "table": "OSUSR_8CS_STUDENTEXAM",
+      "columns": [
+        {
+          "name": "PrimaryKey",
+          "type": "TEXT",
+          "primaryKey": true,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "Subject",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "Location",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "StartTime",
+          "type": "DATE_TIME",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "EndTime",
+          "type": "DATE_TIME",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "ClassTypeId",
+          "type": "INTEGER",
+          "primaryKey": false,
+          "reference": true,
+          "length": null
+        },
+        {
+          "name": "ClassTypeLabel",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "SeatNo",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        }
+      ]
+    },
+    {
+      "entity": "OALModules",
+      "table": "OSUSR_8CS_OALMODULES",
+      "columns": [
+        {
+          "name": "PrimaryKey",
+          "type": "TEXT",
+          "primaryKey": true,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "Subject",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "Location",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "StartTime",
+          "type": "DATE_TIME",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "EndTime",
+          "type": "DATE_TIME",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "ClassTypeId",
+          "type": "INTEGER",
+          "primaryKey": false,
+          "reference": true,
+          "length": null
+        },
+        {
+          "name": "ClassTypeLabel",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "SeatNo",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        }
+      ]
+    },
+    {
+      "entity": "UserBinaries",
+      "table": "OSUSR_8CS_USERBINARIES",
+      "columns": [
+        {
+          "name": "Key",
+          "type": "TEXT",
+          "primaryKey": true,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "BinaryData",
+          "type": "BINARY_DATA",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "SyncOn",
+          "type": "DATE_TIME",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        }
+      ]
+    },
+    {
+      "entity": "ModuleList",
+      "table": "OSUSR_8CS_MODULELIST",
+      "columns": [
+        {
+          "name": "ModulePrimaryKey",
+          "type": "TEXT",
+          "primaryKey": true,
+          "reference": true,
+          "length": 50
+        },
+        {
+          "name": "Description",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "HasIPL",
+          "type": "BOOLEAN",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "HasOAL",
+          "type": "BOOLEAN",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "IsExaminable",
+          "type": "BOOLEAN",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "IsPLP",
+          "type": "BOOLEAN",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "AttendanceRate",
+          "type": "DECIMAL",
+          "primaryKey": false,
+          "reference": false,
+          "length": 15
+        },
+        {
+          "name": "IsExclAttendance",
+          "type": "BOOLEAN",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "GradeCapAttendanceRate",
+          "type": "DECIMAL",
+          "primaryKey": false,
+          "reference": false,
+          "length": 15
+        }
+      ]
+    },
+    {
+      "entity": "StudentCT",
+      "table": "OSUSR_8CS_STUDENTCT",
+      "columns": [
+        {
+          "name": "PrimaryKey",
+          "type": "TEXT",
+          "primaryKey": true,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "Subject",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "Location",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "StartTime",
+          "type": "DATE_TIME",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "EndTime",
+          "type": "DATE_TIME",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "ClassTypeId",
+          "type": "INTEGER",
+          "primaryKey": false,
+          "reference": true,
+          "length": null
+        },
+        {
+          "name": "ClassTypeLabel",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "SeatNo",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        }
+      ]
+    },
+    {
+      "entity": "ResultReleaseBoolean",
+      "table": "OSUSR_8CS_RESULTRELEASEBOOLEAN",
+      "columns": [
+        {
+          "name": "Id",
+          "type": "LONGINTEGER",
+          "primaryKey": true,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "IsExamScheduleRelease",
+          "type": "BOOLEAN",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "IsCTScheduleRelease",
+          "type": "BOOLEAN",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        }
+      ]
+    },
+    {
+      "entity": "Student3WeekCalendar",
+      "table": "OSUSR_8CS_STUDENTCALENDAR",
+      "columns": [
+        {
+          "name": "PrimaryKey",
+          "type": "TEXT",
+          "primaryKey": true,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "Subject",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "Location",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "StartTime",
+          "type": "DATE_TIME",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "EndTime",
+          "type": "DATE_TIME",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "ClassTypeId",
+          "type": "INTEGER",
+          "primaryKey": false,
+          "reference": true,
+          "length": null
+        },
+        {
+          "name": "ClassTypeLabel",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "SeatNo",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        }
+      ]
+    },
+    {
+      "entity": "UserSettings",
+      "table": "OSUSR_8CS_USERSETTINGS",
+      "columns": [
+        {
+          "name": "Key",
+          "type": "TEXT",
+          "primaryKey": true,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "Value",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "SyncOn",
+          "type": "DATE_TIME",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        }
+      ]
+    },
+    {
+      "entity": "StudentInfo",
+      "table": "OSUSR_8CS_STUDENTINFO",
+      "columns": [
+        {
+          "name": "StudentId",
+          "type": "TEXT",
+          "primaryKey": true,
+          "reference": true,
+          "length": 11
+        },
+        {
+          "name": "StudentName",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "StudentNumber",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "CourseName",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        },
+        {
+          "name": "School",
+          "type": "TEXT",
+          "primaryKey": false,
+          "reference": false,
+          "length": 50
+        }
+      ]
+    },
+    {
+      "entity": "TermPeriod",
+      "table": "OSUSR_8CS_TERMPERIOD",
+      "columns": [
+        {
+          "name": "Id",
+          "type": "LONGINTEGER",
+          "primaryKey": true,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "TermStartDate",
+          "type": "DATE",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "TermEndDate",
+          "type": "DATE",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "FreezeDate",
+          "type": "DATE",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        },
+        {
+          "name": "GradeCapDate",
+          "type": "DATE",
+          "primaryKey": false,
+          "reference": false,
+          "length": null
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "loginFlow": [
+      {
+        "step": "sso_plugin_check",
+        "clientAction": "SingleSignOnMobile.CheckSSOPlugin",
+        "notes": "Cordova + OutSystems AppInfo + OAuth plugin availability."
+      },
+      {
+        "step": "callback_url",
+        "clientAction": "SingleSignOnMobile.GetCallbackUrl",
+        "serverActions": [
+          "screenservices/SingleSignOnMobile/ActionGetRequestDomain"
+        ],
+        "notes": "Native callback URL built from the request domain."
+      },
+      {
+        "step": "login_url",
+        "serverAction": "screenservices/NPGo/MainFlow/NPGoLogin/ActionUser_GetUnifiedLoginUrl",
+        "inputs": [
+          "OriginalUrl",
+          "ToolName"
+        ],
+        "outputs": [
+          "Url"
+        ]
+      },
+      {
+        "step": "sso_authenticate",
+        "clientAction": "SingleSignOnMobile.StartSSOAuthentication",
+        "notes": "Native ASWebAuthenticationSession/Chrome Custom Tabs; no direct HTTP call from app JS."
+      },
+      {
+        "step": "token_exchange",
+        "serverAction": "screenservices/SingleSignOnMobile/ActionGetToken",
+        "inputs": [
+          "Response"
+        ],
+        "outputs": [
+          "Token"
+        ]
+      },
+      {
+        "step": "session_login",
+        "serverAction": "screenservices/NPGo/MainFlow/NPGoLogin/ActionDoLoginMobile",
+        "inputs": [
+          "Token"
+        ],
+        "outputs": []
+      },
+      {
+        "step": "route",
+        "serverAction": "screenservices/NPGo/MainFlow/SSORedirect/DataActionRedirection",
+        "outputs": [
+          "Out",
+          "ErrorMessage",
+          "HasBlockedNotification"
+        ]
+      },
+      {
+        "step": "biometric_enrol",
+        "serverAction": "screenservices/NPGo/ActionToggleBiometrics",
+        "inputs": [
+          "In_DeviceId",
+          "IsEnable"
+        ],
+        "outputs": [
+          "DateTime",
+          "BioInfoJson"
+        ]
+      },
+      {
+        "step": "biometric_login",
+        "serverAction": "screenservices/NPGo/MainFlow/NPGoLogin/ActionDoBioLogin_JWT2",
+        "inputs": [
+          "BioInfoJson"
+        ],
+        "outputs": [
+          "IsSuccess",
+          "IsExtensionRequired",
+          "ExtensionBioInfoJson"
+        ]
+      }
+    ],
+    "logout": [
+      {
+        "step": "server_logout",
+        "serverActions": [
+          "screenservices/NPGo/ActionDoLogout",
+          "screenservices/NPGo/ActionDoLogoutMobile"
+        ]
+      },
+      {
+        "step": "idp_logout",
+        "serverAction": "screenservices/NPGo/ActionUser_GetUnifiedLogoutUrl",
+        "inputs": [
+          "OriginalUrl"
+        ],
+        "outputs": [
+          "Url"
+        ]
+      },
+      {
+        "step": "client_logout",
+        "clientAction": "NPGo.controller Action_ClientLogout",
+        "notes": "Clears local state and navigates to NPGoLogin with Message."
+      }
+    ],
+    "csrf": {
+      "header": "X-CSRFToken",
+      "cookie": "nr2Users",
+      "cookiePattern": "crf=([^;]+)",
+      "anonymousToken": "T6C+9iB49TLra4jEsMeSckDMNhQ=",
+      "behaviour": "readCookie() URL-decodes the whole nr2Users value before matching crf=([^;]+); the decoded token is sent in X-CSRFToken. If the user cookie is absent or has no crf key, the anonymous token is sent. Token is read per request."
+    },
+    "sessionCookie": "nr2Users",
+    "clientVariables": [
+      "AttendanceToken",
+      "AcceptanceLetterDownloaded",
+      "IsDataAdmin",
+      "Username",
+      "NPGo_NeedUpdate"
+    ]
+  },
+  "syncUnits": [
+    {
+      "unit": "Home",
+      "serverActions": [
+        "screenservices/NPGo/ActionGetUserSchedule"
+      ],
+      "clientActions": [
+        "SyncStudent3WeekCalendar"
+      ],
+      "tables": [
+        "OSUSR_8CS_STUDENTCALENDAR",
+        "OSUSR_8CS_SYNCCONTROLLER"
+      ]
+    },
+    {
+      "unit": "ModuleList",
+      "serverActions": [
+        "screenservices/NPGo/ActionSyncModuleList_PL",
+        "screenservices/NPGo/ActionGetCurrentTermPeriod_PL"
+      ],
+      "clientActions": [
+        "SyncModuleList"
+      ],
+      "tables": [
+        "OSUSR_8CS_MODULELIST",
+        "OSUSR_8CS_TERMPERIOD",
+        "OSUSR_8CS_SYNCCONTROLLER"
+      ]
+    },
+    {
+      "unit": "Ecard",
+      "serverActions": [
+        "screenservices/NPGo/ActionGetCardInfo"
+      ],
+      "clientActions": [
+        "SyncStudentInfo"
+      ],
+      "tables": [
+        "OSUSR_8CS_STUDENTINFO",
+        "OSUSR_8CS_USERBINARIES",
+        "OSUSR_8CS_SYNCCONTROLLER"
+      ]
+    },
+    {
+      "unit": "Timetable",
+      "serverActions": [
+        "screenservices/NPGo/ActionGetIPLClasses",
+        "screenservices/NPGo/ActionSyncStudentTests",
+        "screenservices/NPGo/ActionGetCurrentTermPeriod_PL",
+        "screenservices/NPGo/ActionGetOALClasses"
+      ],
+      "clientActions": [
+        "SyncTimetable",
+        "SyncStudentIPLCalendar",
+        "SyncStudentExams_CT",
+        "SyncStudentTerm",
+        "SyncOALModules"
+      ],
+      "tables": [
+        "OSUSR_8CS_STUDENTLOCALCLASSSEMESTER",
+        "OSUSR_8CS_STUDENTEXAM",
+        "OSUSR_8CS_STUDENTCT",
+        "OSUSR_8CS_RESULTRELEASEBOOLEAN",
+        "OSUSR_8CS_TERMPERIOD",
+        "OSUSR_8CS_OALMODULES",
+        "OSUSR_8CS_SYNCCONTROLLER"
+      ]
+    }
+  ],
+  "enums": {
+    "classType": {
+      "iPL": 1,
+      "cT": 3,
+      "oAL": 2,
+      "exam": 4
+    },
+    "notificationType": {
+      "system": 4,
+      "quickPoll": 2,
+      "classNotify": 3,
+      "notification": 1
+    },
+    "notificationStatus": {
+      "scheduled": 2,
+      "ongoing": 4,
+      "draft": 1,
+      "info": 5,
+      "closed": 3
+    },
+    "questionType": {
+      "multipleChoices": 1,
+      "dropdown": 2,
+      "checkbox": 3,
+      "freeText": 4
+    },
+    "biometricType": {
+      "fingerprint": 1,
+      "biometric": 2,
+      "faceId": 3,
+      "none": 4
+    },
+    "attendanceStatus": {
+      "unmarked": 1,
+      "absent": 2,
+      "absentLate": 3,
+      "present": 4
+    },
+    "leaveApplicationStatus": {
+      "processed": 3,
+      "draft": 4,
+      "failed": 2,
+      "processing": 1
+    },
+    "recurrence": {
+      "weekly": "weekly",
+      "monthly": "monthly",
+      "none": "none",
+      "daily": "daily",
+      "yearly": "yearly"
+    },
+    "platform": {
+      "Android": "Android",
+      "iOS": "iOS",
+      "Windows": "Windows",
+      "Other": "Other"
+    },
+    "syncUnits": [
+      "Home",
+      "ModuleList",
+      "Ecard",
+      "Timetable"
+    ]
+  }
+}
