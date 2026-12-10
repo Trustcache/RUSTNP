@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Activity theme for MainActivity. NativeActivity draws the egui Login/Home
+     frame after the first Rust frame; until then this window background avoids
+     the platform's default black/white window. NoActionBar prevents an action
+     bar flash, and the preview stays enabled so the background is shown. -->
+<resources>
+    <style name="Theme.NPGo.Launch" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/apprewrite_window_background</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowDisablePreview">false</item>
+    </style>
+</resources>

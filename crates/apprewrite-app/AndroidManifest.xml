@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Complete Android manifest for the cargo-apk2 release build.
+
+  cargo-apk2 1.5 / ndk-build2 1.5 cannot emit a <receiver>, and the IPL lesson
+  reminders need a manifest-declared BroadcastReceiver so an AlarmManager alarm
+  can still post when the app process is gone. `manifest_override` therefore
+  points here. Keep this file in sync with the metadata tables in Cargo.toml
+  (package, sdk versions, activities, permissions and queries); the metadata is
+  still used for package/build targets/Java sources/signing. versionCode and
+  versionName are the values cargo-apk2 derives from the workspace version
+  2.6.1 (2.6.1 -> 16909825) and must be bumped with it.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.apprewrite.npgo"
+    android:versionCode="16909825"
+    android:versionName="2.6.1">
+
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35" />
+
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Special access checked by AlarmManager.canScheduleExactAlarms(). When
+         the user has not granted it, the scheduler uses setAndAllowWhileIdle
+         instead (inexact, may be delayed by Doze/batching). -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- In-app updates: hand the verified APK to PackageInstaller. The system
+         still asks the user to confirm the install. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <queries>
+        <package android:name="com.android.chrome" />
+        <package android:name="com.brave.browser" />
+        <package android:name="com.microsoft.emmx" />
+        <package android:name="org.mozilla.firefox" />
+        <package android:name="com.sec.android.app.sbrowser" />
+        <package android:name="com.zte.nubrowser" />
+        <package android:name="com.android.browser" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="http" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:debuggable="false"
+        android:hasCode="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="NPGo Rust"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|uiMode"
+            android:exported="true"
+            android:label="NPGo Rust"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.NPGo.Launch">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="apprewrite_app" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.apprewrite.npgo" />
+            </intent-filter>
+            <!-- Class QR scanned by the system camera: the school's custom
+                 scheme. Android may offer a chooser when the original app is
+                 also installed; it cannot be forced without user selection. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="NPGo"
+                    android:pathPrefix="/AttendanceRedirect_Login"
+                    android:scheme="sg.edu.np.npgo" />
+            </intent-filter>
+            <!-- HTTPS form. Verified App Links require assetlinks.json on the
+                 school host; without it Android shows a chooser/browser, not an
+                 automatic hand-off. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="osapps.np.edu.sg"
+                    android:pathPrefix="/NPGo/AttendanceRedirect_Login"
+                    android:scheme="https" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SsoActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:exported="false"
+            android:hardwareAccelerated="false"
+            android:label="Sign in"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+
+        <activity
+            android:name=".QrScanActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|uiMode"
+            android:exported="false"
+            android:label="Scan attendance QR" />
+
+        <!-- AlarmManager target for IPL lesson reminders. Not exported: the
+             alarm is an explicit broadcast from this app/system only. -->
+        <receiver
+            android:name=".IplReminderReceiver"
+            android:exported="false" />
+
+        <!-- PackageInstaller result for in-app updates. Not exported: the
+             PendingIntent is an explicit broadcast from this app. -->
+        <receiver
+            android:name=".InstallResultReceiver"
+            android:exported="false" />
+    </application>
+</manifest>

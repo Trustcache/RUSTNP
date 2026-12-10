@@ -1,0 +1,32 @@
+[package]
+name = "apprewrite-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+chrono.workspace = true
+url.workspace = true
+reqwest.workspace = true
+tokio.workspace = true
+rusqlite.workspace = true
+log.workspace = true
+base64.workspace = true
+
+[build-dependencies]
+serde_json.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[features]
+default = []
+# Activates rusqlite/libsqlite3-sys bundled-sqlcipher-vendored-openssl. The base
+# rusqlite dependency already enables plain `bundled`; libsqlite3-sys selects
+# the SQLCipher amalgamation whenever the bundled-sqlcipher feature is present.
+# See RUST-ANDROID-PLAN.md and README.md for the Android build notes.
+sqlcipher = ["rusqlite/bundled-sqlcipher-vendored-openssl"]

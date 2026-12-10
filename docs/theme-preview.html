@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NPGo Theme Preview</title>
+  <link rel="stylesheet" href="theme-preview.css">
+  <script defer src="theme-preview-palettes.js"></script>
+  <script defer src="theme-preview.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <img src="../crates/apprewrite-app/assets/npgo_logo.png" alt="" width="40" height="40">
+      <h1>NPGo Theme Preview</h1>
+      <span>Sample data</span>
+    </header>
+    <p id="unavailable">The preview needs JavaScript and its companion files in the same folder.</p>
+    <div class="workspace" hidden>
+      <aside class="library" aria-labelledby="library-label">
+        <h2 id="library-label">Color themes</h2>
+        <input id="theme-filter" type="search" aria-label="Filter color themes" placeholder="Filter themes">
+        <div id="library" role="group" aria-labelledby="library-label"></div>
+        <p id="no-themes" role="status" hidden>No matching themes.</p>
+      </aside>
+      <div class="workbench">
+        <header class="toolbar">
+          <h2 id="theme-name" aria-live="polite">Rose Tide</h2>
+          <div class="segmented layout" role="group" aria-label="Preview layout">
+            <button type="button" data-layout="compare" aria-pressed="true">Compare</button>
+            <button type="button" data-layout="light" aria-pressed="false">Light</button>
+            <button type="button" data-layout="dark" aria-pressed="false">Dark</button>
+          </div>
+        </header>
+        <div class="pair" data-layout="compare">
+          <figure data-mode="light"><figcaption>Light mode</figcaption><div class="screen"></div></figure>
+          <figure data-mode="dark"><figcaption>Dark mode</figcaption><div class="screen"></div></figure>
+        </div>
+        <section class="inspector" aria-labelledby="inspector-title">
+          <h2 id="inspector-title">Palette roles</h2>
+          <div id="roles"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

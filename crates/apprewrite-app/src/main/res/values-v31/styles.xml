@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ (API 31) launch theme. The system splash replaces the plain
+     starting window there, so the app logo is shown on the same background the
+     first egui frame uses. API 28-30 keep values/styles.xml unchanged, which is
+     why this file is version-qualified. -->
+<resources>
+    <style name="Theme.NPGo.Launch" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/apprewrite_window_background</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowDisablePreview">false</item>
+        <item name="android:windowSplashScreenBackground">@color/apprewrite_window_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/npgo_logo</item>
+        <item name="android:windowSplashScreenAnimationDuration">200</item>
+    </style>
+</resources>

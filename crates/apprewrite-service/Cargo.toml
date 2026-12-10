@@ -1,0 +1,29 @@
+[package]
+name = "apprewrite-service"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+default = []
+# Targeted `#[doc(hidden)]` seeding used only by apprewrite-app unit tests.
+test-helpers = []
+
+[dependencies]
+apprewrite-api = { path = "../apprewrite-api" }
+apprewrite-core = { path = "../apprewrite-core" }
+apprewrite-platform = { path = "../apprewrite-platform" }
+chrono.workspace = true
+log.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+apprewrite-platform = { path = "../apprewrite-platform" }
+base64.workspace = true
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.22"

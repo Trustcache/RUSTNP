@@ -1,0 +1,16 @@
+[package]
+name = "apprewrite-ui-contract"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Screen override contract shared by the NPGo app and optional custom UI"
+
+[dependencies]
+apprewrite-api = { path = "../apprewrite-api" }
+apprewrite-service = { path = "../apprewrite-service" }
+apprewrite-theme = { path = "../apprewrite-theme" }
+egui.workspace = true
+
+[dev-dependencies]
+apprewrite-service = { path = "../apprewrite-service", features = ["test-helpers"] }

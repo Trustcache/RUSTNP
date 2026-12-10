@@ -1,0 +1,16 @@
+[package]
+name = "apprewrite-qr-detect"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "QR code detection boundary for the camera scanner."
+
+[dependencies]
+# Rust port of OpenCV contrib's wechat_qrcode. The `tract` backend runs the
+# two ONNX networks in pure Rust, so the Android cdylib needs no OpenCV/TFLite
+# native library. The default `tflite` backend is deliberately off.
+wxscan = { version = "0.1.1", default-features = false, features = ["tract"] }
+
+[dev-dependencies]
+qrcode = { version = "0.15", default-features = false, features = ["std"] }

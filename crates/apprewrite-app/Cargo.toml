@@ -1,0 +1,214 @@
+[package]
+name = "apprewrite-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "App Rewrite — Android reimplementation"
+# cargo-apk2 packages every bin in the package as a cdylib and panics on a bin
+# target. This package is a library only; host builds exist for tests and linting.
+autobins = false
+
+[lib]
+name = "apprewrite_app"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[features]
+default = []
+custom-ui = ["dep:apprewrite-ui-custom"]
+
+[dependencies]
+apprewrite-api = { path = "../apprewrite-api" }
+apprewrite-service = { path = "../apprewrite-service" }
+apprewrite-platform = { path = "../apprewrite-platform" }
+apprewrite-theme = { path = "../apprewrite-theme" }
+apprewrite-ui-contract = { path = "../apprewrite-ui-contract" }
+apprewrite-ui-custom = { path = "../apprewrite-ui-custom", optional = true }
+egui.workspace = true
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+# In-app updater: a blocking client on a worker thread, so the frame loop never
+# waits on the network. The workspace client already uses rustls.
+reqwest = { workspace = true, features = ["blocking"] }
+# The student barcode arrives as a base64 PNG and the Attendance splash plays a
+# bundled GIF. Only those two codecs are needed, so keep this deliberately narrow.
+image = { version = "0.25", default-features = false, features = ["png", "gif", "jpeg"] }
+
+[dev-dependencies]
+base64.workspace = true
+apprewrite-service = { path = "../apprewrite-service", features = ["test-helpers"] }
+
+# Host tests need a Winit backend; Android uses NativeActivity; iOS uses wgpu/Metal.
+[target.'cfg(all(not(target_os = "android"), not(target_os = "ios")))'.dependencies]
+eframe = { version = "0.37", default-features = false, features = ["glow", "default_fonts", "x11"] }
+
+[target.'cfg(target_os = "ios")'.dependencies]
+eframe = { version = "0.37", default-features = false, features = ["wgpu", "default_fonts"] }
+log = "0.4"
+
+[target.'cfg(target_os = "android")'.dependencies]
+eframe = { version = "0.37", default-features = false, features = ["glow", "default_fonts", "android-native-activity"] }
+android_logger = "0.15"
+log = "0.4"
+winit = { version = "0.30", features = ["android-native-activity"] }
+
+[package.metadata.android]
+package = "com.apprewrite.npgo"
+build_targets = ["aarch64-linux-android"]
+# Java activity that receives the SSO deep link and calls into the native lib.
+java_sources = "src/java"
+# cargo-apk2 only packages resources named here; without it the manifest's
+# @style/@color references would point at missing resources and aapt2 link
+# would fail. This is the standard Android src/main/res layout (values and
+# values-night), not a second manifest.
+resources = "src/main/res"
+strip = "strip"
+# cargo-apk2/ndk-build2 cannot serialize a <receiver>, which the IPL lesson
+# reminders need. AndroidManifest.xml is the complete manifest and must stay in
+# sync with the activity/permission/query tables below (see its header comment).
+manifest_override = "AndroidManifest.xml"
+
+[package.metadata.android.sdk]
+min_sdk_version = 28
+target_sdk_version = 35
+
+# Verification-only release signing. This uses the standard Android debug
+# keystore (public, not a secret) so `cargo apk2 build --release` is
+# reproducible here. Replace with a real release keystore before distribution.
+[package.metadata.android.signing.release]
+path = "/root/.android/debug.keystore"
+keystore_password = "android"
+
+[package.metadata.android.application]
+has_code = true
+label = "NPGo Rust"
+debuggable = false
+uses_cleartext_traffic = false
+
+[[package.metadata.android.application.activity]]
+name = ".MainActivity"
+exported = true
+# Deep links must be delivered to the existing task so onNewIntent fires.
+launch_mode = "singleTask"
+label = "NPGo Rust"
+config_changes = "orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|uiMode"
+
+[[package.metadata.android.application.activity.meta_data]]
+name = "android.app.lib_name"
+value = "apprewrite_app"
+
+[[package.metadata.android.application.activity.intent_filter]]
+actions = ["android.intent.action.MAIN"]
+categories = ["android.intent.category.LAUNCHER"]
+
+# Port-specific SSO callback scheme. The shipped app owns `sg.edu.np.npgo`;
+# this port deliberately uses a different scheme (see RUST-ANDROID-PLAN.md).
+[[package.metadata.android.application.activity.intent_filter]]
+actions = ["android.intent.action.VIEW"]
+categories = ["android.intent.category.DEFAULT", "android.intent.category.BROWSABLE"]
+
+[[package.metadata.android.application.activity.intent_filter.data]]
+scheme = "com.apprewrite.npgo"
+
+# Attendance links scanned by the system camera (custom school scheme).
+[[package.metadata.android.application.activity.intent_filter]]
+actions = ["android.intent.action.VIEW"]
+categories = ["android.intent.category.DEFAULT", "android.intent.category.BROWSABLE"]
+
+[[package.metadata.android.application.activity.intent_filter.data]]
+scheme = "sg.edu.np.npgo"
+host = "NPGo"
+path_prefix = "/AttendanceRedirect_Login"
+
+# HTTPS form; automatic App Links need assetlinks.json on the school host.
+[[package.metadata.android.application.activity.intent_filter]]
+actions = ["android.intent.action.VIEW"]
+categories = ["android.intent.category.DEFAULT", "android.intent.category.BROWSABLE"]
+
+[[package.metadata.android.application.activity.intent_filter.data]]
+scheme = "https"
+host = "osapps.np.edu.sg"
+path_prefix = "/NPGo/AttendanceRedirect_Login"
+
+# In-app WebView sign-in activity. Explicit-only launch from open_sso: not
+# exported, no intent filters, default launch mode, default task stack.
+[[package.metadata.android.application.activity]]
+name = ".SsoActivity"
+exported = false
+label = "Sign in"
+
+# Camera QR scanner. Explicit-only launch from the Attendance/Timetable screens:
+# not exported, no intent filters, default launch mode, default task stack.
+# Rotation keeps the open camera and session (configChanges); every exit path
+# (scan, Cancel, denial, camera failure) finishes the activity.
+[[package.metadata.android.application.activity]]
+name = ".QrScanActivity"
+exported = false
+label = "Scan attendance QR"
+config_changes = "orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|uiMode"
+
+# Android 11+ package visibility: without <queries>, queryIntentActivities in
+# open_url returns an empty list even when a default browser is installed.
+# Declare the VIEW/BROWSABLE http(s) intents plus the known browser packages so
+# the SSO resolver can see them; startActivity with an explicit package is also
+# attempted as a fallback if the list is still empty.
+# Android allows at most one <data> scheme per <intent> inside <queries>.
+# Declare two separate intents, one per scheme, so the generated manifest is
+# installable (INSTALL_PARSE_FAILED_MANIFEST_MALFORMED otherwise).
+[[package.metadata.android.queries.intent]]
+actions = ["android.intent.action.VIEW"]
+categories = ["android.intent.category.BROWSABLE"]
+
+[[package.metadata.android.queries.intent.data]]
+scheme = "https"
+
+[[package.metadata.android.queries.intent]]
+actions = ["android.intent.action.VIEW"]
+categories = ["android.intent.category.BROWSABLE"]
+
+[[package.metadata.android.queries.intent.data]]
+scheme = "http"
+
+[[package.metadata.android.queries.package]]
+name = "com.android.chrome"
+
+[[package.metadata.android.queries.package]]
+name = "com.brave.browser"
+
+[[package.metadata.android.queries.package]]
+name = "com.microsoft.emmx"
+
+[[package.metadata.android.queries.package]]
+name = "org.mozilla.firefox"
+
+[[package.metadata.android.queries.package]]
+name = "com.sec.android.app.sbrowser"
+
+[[package.metadata.android.queries.package]]
+name = "com.zte.nubrowser"
+
+[[package.metadata.android.queries.package]]
+name = "com.android.browser"
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.INTERNET"
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.POST_NOTIFICATIONS"
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.CAMERA"
+
+# Checked through AlarmManager.canScheduleExactAlarms(); without this special
+# access the scheduler uses the inexact setAndAllowWhileIdle fallback.
+[[package.metadata.android.uses_permission]]
+name = "android.permission.SCHEDULE_EXACT_ALARM"
+
+# The camera is optional hardware so store listings do not filter the app out.
+# Attendance check-in uses the scanner; every other screen remains usable on a
+# camera-less device.
+[[package.metadata.android.uses_feature]]
+name = "android.hardware.camera"
+required = false

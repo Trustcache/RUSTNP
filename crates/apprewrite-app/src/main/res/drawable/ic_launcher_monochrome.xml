@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 13+ themed (monochrome) launcher icon. Only alpha matters, so both
+     shapes are white; the system tints them with the wallpaper palette. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.103588"
+        android:scaleY="0.103588"
+        android:translateX="-1.786"
+        android:translateY="1.388">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M712.1,282.5L712.9,646.7L614.1,716.1L389.5,506.3L389.5,656.5L275.2,732.5L275.2,397.7L370.7,338.1L446.7,404.2L595.3,544.7L595.3,354.4L711.2,283.4Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M728.4,657.4L801.9,657.4L801.9,733.3L728.4,733.3Z" />
+    </group>
+</vector>

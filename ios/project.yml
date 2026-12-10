@@ -1,0 +1,73 @@
+name: NPGo
+options:
+  bundleIdPrefix: com.apprewrite
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_BITCODE: NO
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+targets:
+  NPGo:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: NPGo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.apprewrite.npgo
+        PRODUCT_NAME: NPGo
+        INFOPLIST_FILE: NPGo/Info.plist
+        SWIFT_OBJC_BRIDGING_HEADER: NPGo/npgo_bridge.h
+        LIBRARY_SEARCH_PATHS:
+          - "$(inherited)"
+          - "$(PROJECT_DIR)/../target/aarch64-apple-ios/release"
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "-lapprewrite_app"
+          - "-lc++"
+          - "-framework"
+          - "UIKit"
+          - "-framework"
+          - "Foundation"
+          - "-framework"
+          - "CoreGraphics"
+          - "-framework"
+          - "CoreFoundation"
+          - "-framework"
+          - "QuartzCore"
+          - "-framework"
+          - "Metal"
+          - "-framework"
+          - "WebKit"
+          - "-framework"
+          - "AVFoundation"
+          - "-framework"
+          - "CoreVideo"
+          - "-framework"
+          - "CoreMedia"
+          - "-framework"
+          - "UserNotifications"
+          - "-framework"
+          - "UniformTypeIdentifiers"
+          - "-framework"
+          - "Security"
+          - "-framework"
+          - "SystemConfiguration"
+          - "-framework"
+          - "CoreImage"
+          - "-framework"
+          - "CoreText"
+          - "-framework"
+          - "ImageIO"
+          - "-framework"
+          - "IOSurface"
+          - "-framework"
+          - "CoreServices"
+          - "-lz"
+          - "-liconv"
+          - "-lresolv"

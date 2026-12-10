@@ -1,0 +1,28 @@
+[package]
+name = "apprewrite-platform"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+apprewrite-qr-detect = { path = "../apprewrite-qr-detect" }
+egui.workspace = true
+log.workspace = true
+percent-encoding = "2"
+# Decoder-only ZXing port. Its grid detector reads the dense, angled class QR
+# codes that rqrr's detector missed even at full camera resolution.
+rxing = { version = "0.9", default-features = false, features = ["decoders", "qrcode", "encoding_rs"] }
+serde.workspace = true
+serde_json.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+qrcode = { version = "0.15", default-features = false, features = ["std"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.22"
+ndk-context = "0.1"
+# `android.rs` receives the NativeActivity handle from eframe; the type comes
+# from the same winit version the app builds against.
+winit = { version = "0.30", features = ["android-native-activity"] }

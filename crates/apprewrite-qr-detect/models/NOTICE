@@ -1,0 +1,23 @@
+WeChat QRCode ONNX models
+=========================
+
+Files:
+  detect.onnx  (SSD detector)
+  sr.onnx      (super-resolution network)
+
+These are the upstream WeChat CV models published by WeChatCV at
+https://github.com/WeChatCV/opencv_3rdparty/tree/wechat_qrcode
+(commit a8b69ccc738421293254aec5ddb38bd523503252), converted from Caffe to
+ONNX without retraining or changing any weight.
+
+Conversion and prebuilt files:
+https://github.com/wilinz/wxscan-weights
+
+SHA-256:
+  df03617f92ba20da5705c48564dfe17ba44c13034392a5be814099dfa4a426d6  detect.onnx
+  a90f0b43fbae07855712e52d209fdb69f53a0bd631e4e55f464085de088bf81c  sr.onnx
+
+License: Apache-2.0 (upstream models and the conversion).
+
+The `wxscan` Rust port is also Apache-2.0:
+https://github.com/wilinz/wxscan-rs

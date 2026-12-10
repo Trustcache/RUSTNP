@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pre-first-frame window colour in night mode. This must match the app's
+     dark egui background so the window does not flash the platform default. -->
+<resources>
+    <color name="apprewrite_window_background">#0F0D18</color>
+</resources>
